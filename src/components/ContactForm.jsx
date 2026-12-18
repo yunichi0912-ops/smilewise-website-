@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { site, telHref } from '../data/site.js';
+import { nikoniko, monthlyFor, yen } from '../data/pricing.js';
 
 /**
  * お問い合わせフォーム
@@ -15,11 +16,11 @@ const RAW_ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT || '').trim();
 const ENDPOINT = /^https:\/\//.test(RAW_ENDPOINT) ? RAW_ENDPOINT : '';
 
 export const inquiryTypes = [
+  { value: 'sample', label: '無料サンプル希望（ホームページ）' },
   { value: 'web', label: 'ホームページ制作（ニコニコプラン）' },
   { value: 'system', label: '業務管理システム開発・導入' },
   { value: 'recruit', label: 'ランディングページ（LP）制作' },
-  { value: 'print', label: '名刺・チラシ・パンフレット制作' },
-  { value: 'logo', label: 'ロゴ・看板制作' },
+  { value: 'print', label: 'デザイン制作（名刺・チラシ・看板など）' },
   { value: 'other', label: 'その他・まだ決まっていない' },
 ];
 
@@ -60,8 +61,14 @@ export default function ContactForm() {
 
   // サービスページ等から ?type=system のように遷移してきた場合、ご相談内容を自動選択
   useEffect(() => {
-    const t = params.get('type');
+    const t = params.get('type') === 'logo' ? 'print' : params.get('type'); // 旧リンク（ロゴ・看板）はデザイン制作へ
     if (t && inquiryTypes.some((i) => i.value === t)) setValues((v) => ({ ...v, type: t }));
+    // 料金シミュレーターから ?pages=3 のように遷移してきた場合、ページ数と月額の目安を本文に入れておく
+    const pages = Number(params.get('pages'));
+    if (Number.isInteger(pages) && pages >= 1 && pages <= nikoniko.simMax) {
+      const memo = `【料金シミュレーターより】ご希望のページ数：${pages}ページ（月額${yen(monthlyFor(pages))}円・税込）\n`;
+      setValues((v) => (v.message ? v : { ...v, message: memo }));
+    }
   }, [params]);
 
   const onChange = (e) => {
@@ -236,7 +243,9 @@ export default function ContactForm() {
           placeholder={
             values.type === 'system'
               ? '例）現在Excelで見積書と請求書を管理しており、まとめて管理できるシステムを検討しています。'
-              : '例）会社のホームページを新しく作りたいと考えています。'
+              : values.type === 'sample'
+                ? '例）建設業です。会社案内と施工実績を載せたホームページの無料サンプルをお願いします。参考にしたいサイトがあればURLもお知らせください。'
+                : '例）会社のホームページを新しく作りたいと考えています。'
           }
           maxLength={3000} {...field('message')}
         />

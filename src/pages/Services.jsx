@@ -6,6 +6,7 @@ import { kitakyushuPath } from '../data/kitakyushu.js';
 import Icon from '../components/Icon.jsx';
 import CtaSection from '../components/CtaSection.jsx';
 import { services } from '../data/services.js';
+import { sampleHref } from '../data/sample.js';
 
 const flow = [
   { title: 'お問い合わせ', text: 'フォームからお気軽にご連絡ください。' },
@@ -70,6 +71,11 @@ export default function Services() {
                           <Link to={s.href} className="btn btn--primary">
                             {s.id === 'web' ? 'ニコニコプランを見る' : '詳しく見る'}
                             <Icon name="arrow" size={16} />
+                          </Link>
+                        )}
+                        {s.id === 'web' && (
+                          <Link to={sampleHref} className="btn btn--outline">
+                            無料サンプルを依頼する
                           </Link>
                         )}
                         {s.orderHref && (

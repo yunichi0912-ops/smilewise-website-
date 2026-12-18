@@ -1,4 +1,4 @@
-import { nikoniko, systemPrice, price } from './pricing.js';
+import { nikoniko, yen, price } from './pricing.js';
 
 /** トップページ「選ばれる理由」 */
 export const reasons = [
@@ -14,12 +14,12 @@ export const reasons = [
   },
   {
     icon: 'yen',
-    title: '税込でわかりやすい料金',
-    text: `ホームページ制作は初期制作費${price(nikoniko.initial)}の「${nikoniko.name}」、業務管理システムは${price(systemPrice.from, '〜')}。料金とプラン内容、無料修正の範囲を公開しています。`,
+    title: '初期費用0円、税込でわかりやすい料金',
+    text: `ホームページ制作「${nikoniko.name}」は初期制作費${yen(nikoniko.initial)}円、月額${price(nikoniko.base)}から。ページ数ごとの料金と月額料金に含まれるサービスを、すべて公開しています。`,
   },
   {
     icon: 'chat',
-    title: '公開後も、修正は回数制限なし',
-    text: 'ニコニコプランでは、文章の修正や営業時間・電話番号の変更などの軽微な修正に回数制限なく対応します。ITやWebに詳しくない方にも、わかりやすい言葉でご説明します。',
+    title: '契約前に、無料サンプルで確認できる',
+    text: 'ご契約の前に、ホームページの無料サンプルを制作します。完成イメージを見てからご判断いただけます。公開後も軽微な修正（月2回まで）とサポートに対応し、ITやWebに詳しくない方にもわかりやすい言葉でご説明します。',
   },
 ];

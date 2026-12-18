@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import CountUp from './CountUp.jsx';
 import { site } from '../data/site.js';
-import { nikoniko, systemPrice, monthlyEquivalent, firstYearTotal, annualSaving, yen, TAX } from '../data/pricing.js';
+import { nikoniko, systemPrice, yen, TAX } from '../data/pricing.js';
+import { sampleHref } from '../data/sample.js';
 
 /**
  * トップページのファーストビュー
@@ -50,61 +51,64 @@ export default function Hero() {
             Web &amp; DX Partner in Kitakyushu
           </p>
           <h1 className="hero__title">
-            <span className="hero__kicker">北九州のホームページ制作・業務システム開発</span>
+            <span className="hero__kicker">北九州・筑豊のホームページ制作</span>
             <span className="hero__line">
-              <span>伝わるデザインと、</span>
+              <span>あなたの想いを、</span>
             </span>
             <span className="hero__line hero__line--grad">
-              <span className="grad-text">はかどる仕組みを。</span>
+              <span className="grad-text">カタチに。</span>
             </span>
           </h1>
-          <p className="hero__lead">
-            北九州市・筑豊のホームページ制作・IT/DX支援
-            <span className="nw">「{site.name}（{site.nameKana}）」。</span>
-            <span className="nw">初期費用を抑えた「{nikoniko.name}」で、</span>
-            地域企業のWeb活用を始めませんか。
-          </p>
 
-          <Link to="/nikoniko" className="price-plate spot">
+          <Link to="/nikoniko" className="price-plate price-plate--duo spot" aria-label={`${nikoniko.name}：初期制作費${yen(nikoniko.initial)}円、月額${yen(nikoniko.base)}円から（税込）`}>
             <span className="price-plate__head">
               <span className="price-plate__plan">{nikoniko.name}</span>
-              <span className="price-plate__label">ホームページ制作 初期</span>
+              <span className="price-plate__label">ホームページ制作</span>
             </span>
-            <span className="price-plate__price">
-              <CountUp value={nikoniko.initial} duration={1800} />
-              <span className="price-plate__yen">
-                円<small>{TAX}</small>
+            <span className="price-plate__duo" aria-hidden="true">
+              <span className="price-plate__cell">
+                <span className="price-plate__cap">初期制作費</span>
+                <span className="price-plate__price">
+                  <span className="count">{yen(nikoniko.initial)}</span>
+                  <span className="price-plate__yen">円</span>
+                </span>
               </span>
-            </span>
-            <span className="price-plate__total">
-              <span className="price-plate__total-label">初年度総額（年払いの場合）</span>
-              <span className="price-plate__total-value">
-                {yen(firstYearTotal)}
-                <small>円{TAX}</small>
+              <span className="price-plate__cell price-plate__cell--main">
+                <span className="price-plate__cap">月額</span>
+                <span className="price-plate__price">
+                  <CountUp value={nikoniko.base} duration={1600} />
+                  <span className="price-plate__yen">
+                    円〜<small>{TAX}</small>
+                  </span>
+                </span>
               </span>
-              <span className="price-plate__only">年間{yen(annualSaving)}円お得</span>
             </span>
             <span className="price-plate__meta">
               <span>
-                年払い <b>{yen(nikoniko.annual)}円</b>／年（月換算{yen(monthlyEquivalent)}円）
+                1ページ目は基本料金に含む・追加1ページ <b>＋{yen(nikoniko.perPage)}円</b>／月
               </span>
               <span>
-                月払い <b>{yen(nikoniko.monthly)}円</b>／月
-              </span>
-              <span>
-                最低契約期間 <b>{nikoniko.minMonths}か月</b>
+                独自ドメイン・サーバー管理費込み／最低契約期間 <b>{nikoniko.minMonths}ヶ月</b>
               </span>
             </span>
           </Link>
 
+          <p className="hero__lead">
+            <span className="nw">北九州・筑豊のホームページ制作なら</span>
+            <span className="nw">{site.name}にお任せください。</span>
+            <br />
+            <span className="nw">制作から公開後の管理まで、</span>
+            <span className="nw">まとめてサポート。</span>
+          </p>
+
           <div className="hero__actions">
-            <Link to="/contact?type=web" className="btn btn--primary btn--lg">
-              無料で相談する
+            <Link to={sampleHref} className="btn btn--primary btn--lg">
+              無料サンプルを依頼する
               <Icon name="arrow" size={18} />
             </Link>
-            <Link to="/nikoniko" className="btn btn--glass btn--lg">
-              ニコニコプランを見る
-            </Link>
+            <a href="#simulator" className="btn btn--glass btn--lg">
+              料金をシミュレーションする
+            </a>
           </div>
           <Link to="/diagnosis" className="hero__diag">
             <span className="hero__diag-badge">1分</span>
@@ -121,16 +125,16 @@ export default function Hero() {
                 <Icon name="monitor" size={14} /> {nikoniko.name}に含まれる内容
               </p>
               <ul className="glass__list">
-                <li>最大{nikoniko.maxPages}ページ制作</li>
+                <li>独自ドメイン取得・更新費用</li>
+                <li>サーバー管理・SSL対応</li>
                 <li>スマホ・タブレット対応</li>
-                <li>サーバー・ドメイン管理</li>
-                <li>SSL・セキュリティ対応</li>
-                <li>軽微な修正は回数制限なし</li>
+                <li>SEO基本設定・お問い合わせフォーム</li>
+                <li>軽微な修正（月2回まで）</li>
               </ul>
               <div className="glass__bar">
                 <i />
               </div>
-              <p className="glass__foot">お支払いは月払い・年払いから選べます</p>
+              <p className="glass__foot">すべて月額料金に含まれます</p>
             </div>
             <div className="glass glass--dash">
               <p className="glass__label">
@@ -166,7 +170,7 @@ export default function Hero() {
           <span className="hero-card__tag">Main Service 01</span>
           <span className="hero-card__title">ホームページ制作 {nikoniko.name}</span>
           <span className="hero-card__price">
-            初期制作費 <b>{yen(nikoniko.initial)}</b>円{TAX}
+            初期 <b>{yen(nikoniko.initial)}</b>円・月額 <b>{yen(nikoniko.base)}</b>円〜{TAX}
           </span>
           <Icon name="arrow" size={20} className="hero-card__arrow" />
         </Link>

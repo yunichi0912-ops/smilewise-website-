@@ -82,6 +82,15 @@ export default function ContactChannels({ variant = 'full', formTo = '#contact-f
           <Icon name="arrow" size={18} />
         </FormLink>
       </Reveal>
+      {site.instagramUrl && (
+        <p className="channels__mail">
+          <Icon name="instagram" size={18} />
+          公式Instagram：
+          <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+            最新情報をチェック
+          </a>
+        </p>
+      )}
       {site.email && (
         <p className="channels__mail">
           <Icon name="mail" size={18} />

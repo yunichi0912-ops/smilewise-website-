@@ -3,10 +3,10 @@ import Icon from './Icon.jsx';
 import { paymentMethods, paymentCommon, paymentProcedureNote } from '../data/pricing.js';
 
 const steps = [
-  { title: 'ご契約', text: 'お申し込み内容と、お支払いプラン（月払い・年払い）・お支払い方法を確認します。' },
+  { title: 'ご契約', text: 'ページ数・月額料金と、お支払い方法（クレジットカード決済・銀行振込）を確認します。' },
   { title: 'お支払いのご案内', text: 'クレジットカード決済のお手続き、または請求書を個別にお送りします。' },
   { title: '初回のご入金確認', text: 'ご入金を確認できしだい、ご連絡します。' },
-  { title: '制作開始', text: '初回のご入金確認後に、ホームページの制作を始めます。' },
+  { title: '本制作の開始', text: '初回のご入金確認後に、ホームページの本制作を始めます。' },
 ];
 
 /** ニコニコプランのお支払い方法（クレジットカード決済・銀行振込）と共通事項 */
@@ -27,12 +27,8 @@ export default function PaymentMethods() {
             </p>
             <dl className="pm__rows">
               <div>
-                <dt>月払い</dt>
+                <dt>毎月</dt>
                 <dd>{m.monthly}</dd>
-              </div>
-              <div>
-                <dt>年払い</dt>
-                <dd>{m.annual}</dd>
               </div>
             </dl>
           </Reveal>
@@ -52,7 +48,7 @@ export default function PaymentMethods() {
       </Reveal>
 
       <Reveal className="pm__flow-wrap">
-        <h3 className="pm__sub">ご契約から制作開始までの流れ</h3>
+        <h3 className="pm__sub">ご契約から本制作開始までの流れ</h3>
         <ol className="pm__flow">
           {steps.map((s, i) => (
             <li key={s.title}>

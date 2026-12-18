@@ -3,24 +3,51 @@
  * ビルド時の静的HTML生成（scripts/prerender.mjs）と、画面遷移時の <title> 更新の両方で使われます。
  */
 import { site } from './site.js';
-import { nikoniko, systemPrice, monthlyEquivalent, firstYearTotal, firstYearMonthlyTotal, yen, price } from './pricing.js';
+import { nikoniko, systemPrice, yen, price } from './pricing.js';
 import { nikonikoFaq } from './faq.js';
 import { kitakyushuPath, kitakyushuFaq, areaNames } from './kitakyushu.js';
 
 const brand = `${site.name}（${site.nameKana}）`;
+
+/** ニコニコプランの料金（構造化データ用）：初期制作費0円・月額（1ページ）＋追加1ページの月額 */
+export const nikonikoOffer = (siteUrl) => ({
+  '@type': 'Offer',
+  name: `ホームページ制作「${nikoniko.name}」`,
+  description: `初期制作費${yen(nikoniko.initial)}円。月額${yen(nikoniko.base)}円（1ページ目を含む）、追加1ページにつき月額${yen(nikoniko.perPage)}円。最低契約期間${nikoniko.minMonths}ヶ月（税込）。`,
+  price: nikoniko.base,
+  priceCurrency: 'JPY',
+  priceSpecification: [
+    {
+      '@type': 'UnitPriceSpecification',
+      name: '月額料金（1ページ）',
+      price: nikoniko.base,
+      priceCurrency: 'JPY',
+      unitCode: 'MON',
+      valueAddedTaxIncluded: true,
+    },
+    {
+      '@type': 'UnitPriceSpecification',
+      name: '初期制作費',
+      price: nikoniko.initial,
+      priceCurrency: 'JPY',
+      valueAddedTaxIncluded: true,
+    },
+  ],
+  url: `${siteUrl}/nikoniko`,
+});
 /** 全ページのタイトル末尾に屋号（英字＋カタカナ）を入れ、サイト名として認識されやすくする */
 const suffix = `｜${brand}`;
 
 export const pages = [
   {
     path: '/',
-    title: `北九州のホームページ制作なら${brand}｜初期制作費${yen(nikoniko.initial)}円・スマホ対応`,
-    description: `北九州市八幡西区を拠点に、小倉・若松・遠賀・直方など周辺地域のホームページ制作を行う${brand}。初期制作費${price(nikoniko.initial)}・最大${nikoniko.maxPages}ページ・スマホ対応。公開後の軽微な修正は回数制限なし。無料診断・無料デザイン案も。`,
+    title: `北九州・筑豊のホームページ制作なら${brand}｜初期費用0円・月額${yen(nikoniko.base)}円〜`,
+    description: `北九州市・筑豊（飯塚・直方）を中心に福岡県のホームページ制作を行う${brand}。初期制作費${yen(nikoniko.initial)}円、月額${price(nikoniko.base)}からのサブスク型で、独自ドメイン・サーバー管理費込み。ご契約前に無料サンプルを制作します。`,
   },
   {
     path: '/nikoniko',
-    title: `ニコニコプラン｜北九州市・筑豊のホームページ制作 初期${yen(nikoniko.initial)}円${suffix}`,
-    description: `ホームページ制作「${nikoniko.name}」初期制作費${price(nikoniko.initial)}。管理費は月払い${yen(nikoniko.monthly)}円／月、または年払い${yen(nikoniko.annual)}円／年（月換算${yen(monthlyEquivalent)}円）。初年度総額は年払い${yen(firstYearTotal)}円・月払い${yen(firstYearMonthlyTotal)}円（税込）。最大${nikoniko.maxPages}ページ、スマホ・タブレット対応、サーバー・ドメイン管理、SSL、保守・サポート込み。`,
+    title: `ニコニコプラン｜初期費用0円・月額${yen(nikoniko.base)}円〜のサブスク型ホームページ制作${suffix}`,
+    description: `ホームページ制作「${nikoniko.name}」は初期制作費${yen(nikoniko.initial)}円、月額${price(nikoniko.base)}から（1ページ目を含む・追加1ページにつき月額${yen(nikoniko.perPage)}円）。独自ドメイン・サーバー管理・SSL・SEO基本設定・保守込み。料金シミュレーターと無料サンプルあり。`,
     // よくある質問の構造化データ（検索結果に表示される場合があります）
     jsonLd: {
       '@context': 'https://schema.org',
@@ -34,8 +61,8 @@ export const pages = [
   },
   {
     path: '/services',
-    title: `サービス一覧｜北九州市・筑豊のホームページ・LP・ロゴ制作、業務システム${suffix}`,
-    description: `北九州市・筑豊の${brand}のサービス一覧。ホームページ制作（${nikoniko.name}）、採用などのランディングページ制作、名刺・チラシ・パンフレット・ロゴ・看板のデザイン、業務管理システム開発・導入、IT・DX支援。`,
+    title: `サービス一覧｜北九州市・筑豊のホームページ・LP制作、デザイン、業務システム${suffix}`,
+    description: `北九州市・筑豊の${brand}のサービス一覧。初期費用0円のホームページ制作（${nikoniko.name}）、ランディングページ制作、名刺・チラシ・看板などのデザイン制作、業務管理システム開発（個別見積もり）。`,
   },
   {
     path: '/system',
@@ -49,8 +76,8 @@ export const pages = [
   },
   {
     path: '/pricing',
-    title: `料金案内｜ホームページ制作・業務管理システムの料金（税込）${suffix}`,
-    description: `ホームページ制作「${nikoniko.name}」は初期制作費${price(nikoniko.initial)}、管理費は月払い${yen(nikoniko.monthly)}円／月・年払い${yen(nikoniko.annual)}円／年、初年度総額は年払い${yen(firstYearTotal)}円・月払い${yen(firstYearMonthlyTotal)}円（税込）。ページ追加オプションあり。業務管理システム開発・導入は${price(systemPrice.from, '〜')}。`,
+    title: `料金案内｜初期費用0円・月額${yen(nikoniko.base)}円〜のホームページ制作（税込）${suffix}`,
+    description: `ホームページ制作「${nikoniko.name}」の料金。初期制作費${yen(nikoniko.initial)}円、月額${yen(nikoniko.base)}円（1ページ）＋追加1ページにつき${yen(nikoniko.perPage)}円（税込）。ページ数別の料金一覧と料金シミュレーター、お支払い方法、契約条件。業務管理システム・デザイン制作は個別見積もり。`,
   },
   {
     path: '/about',
@@ -60,7 +87,7 @@ export const pages = [
   {
     path: kitakyushuPath,
     title: `北九州市のホームページ制作｜八幡西区から小倉・若松・遠賀・直方まで対応${suffix}`,
-    description: `八幡西区が拠点の${brand}による、北九州市向けホームページ制作のご案内。料金（初期制作費${yen(nikoniko.initial)}円、管理費 月${yen(nikoniko.monthly)}円／年${yen(nikoniko.annual)}円・税込）、建設業・製造業向けのページづくり、掲載情報のチェックリスト、制作の流れ。`,
+    description: `八幡西区が拠点の${brand}による、北九州市向けホームページ制作のご案内。初期制作費${yen(nikoniko.initial)}円・月額${yen(nikoniko.base)}円〜（税込）の料金、建設業・製造業向けのページづくり、掲載情報のチェックリスト、無料サンプルから始める制作の流れ。`,
     // FAQ・パンくず・サービスの構造化データ（ビルド時に公開URLと事業者情報を受け取って生成）
     jsonLd: ({ siteUrl, business }) => ({
       '@context': 'https://schema.org',
@@ -73,13 +100,7 @@ export const pages = [
           serviceType: 'ホームページ制作',
           provider: { '@id': business['@id'] },
           areaServed: areaNames.map((name) => ({ '@type': 'AdministrativeArea', name })),
-          offers: {
-            '@type': 'Offer',
-            name: `${nikoniko.name} 初期制作費`,
-            price: nikoniko.initial,
-            priceCurrency: 'JPY',
-            url: `${siteUrl}/nikoniko`,
-          },
+          offers: nikonikoOffer(siteUrl),
           url: `${siteUrl}${kitakyushuPath}`,
         },
         {

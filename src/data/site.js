@@ -51,6 +51,10 @@ export const site = {
   // 公式LINEの友だち追加URL（QRコードと同じURL）。変更する場合はここを書き換えてください。
   // 空文字にすると「友だち追加」ボタンは表示されず、QRコードのみの表示になります。
   lineUrl: 'https://line.me/ti/p/9kEKeXYgSw',
+
+  // 公式InstagramのURL（例：https://www.instagram.com/アカウント名/）。
+  // 空文字のあいだは、Instagramへのリンクは表示されません。
+  instagramUrl: '',
 };
 
 /** 電話番号から tel: リンク用の文字列を作成（例: tel:08090347853） */

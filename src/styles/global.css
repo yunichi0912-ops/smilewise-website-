@@ -3940,59 +3940,6 @@ textarea {
   text-decoration: underline;
 }
 
-/* ファーストビュー：初年度総額の強調 */
-.price-plate__total {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  margin-top: 8px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: var(--grad-deep);
-  color: #fff;
-}
-.price-plate__total-label {
-  font-size: 13px;
-  font-weight: 700;
-}
-.price-plate__total-value {
-  font-family: var(--font-en);
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-.price-plate__total-value small {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 500;
-  margin-left: 2px;
-  letter-spacing: 0;
-}
-.price-plate__only {
-  margin-left: auto;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--edo-deep);
-  font-size: 12.5px;
-  font-weight: 700;
-}
-@media (max-width: 640px) {
-  .price-plate__total-value {
-    font-size: 26px;
-  }
-  .price-plate__only {
-    margin-left: 0;
-  }
-}
-.price-plate {
-  grid-template-areas: 'head' 'price' 'total' 'meta';
-}
-.price-plate__total {
-  grid-area: total;
-}
 /* 含まれる内容（9項目）は3列で表示 */
 .includes__grid {
   grid-template-columns: repeat(3, 1fr);
@@ -5203,297 +5150,6 @@ textarea {
   }
 }
 
-/* =========================================================
-   月払い・年払いの切り替え（PaymentToggle）
-   ========================================================= */
-.ptg {
-  display: grid;
-  gap: 24px;
-}
-.ptg__switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  width: min(100%, 520px);
-  margin: 0 auto;
-  padding: 6px;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-}
-.ptg__tab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 2px 8px;
-  min-height: 52px;
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--ink-sub);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
-}
-.ptg__tab:hover {
-  color: var(--edo-dark);
-}
-.ptg__tab:focus-visible {
-  outline: 2px solid var(--edo);
-  outline-offset: 2px;
-}
-.ptg__tab.is-on {
-  background: var(--grad);
-  color: #fff;
-  box-shadow: 0 8px 18px rgba(116, 83, 153, 0.3);
-}
-.ptg__badge {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--edo-pale);
-  color: var(--edo-dark);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.ptg__tab.is-on .ptg__badge {
-  background: rgba(255, 255, 255, 0.95);
-}
-.ptg__body {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 24px;
-  align-items: stretch;
-}
-.ptg__card {
-  padding: 36px 36px 30px;
-  border-radius: var(--radius-xl);
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-}
-.ptg__card.is-best {
-  border: 2px solid transparent;
-  background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box;
-  box-shadow: var(--shadow-glow);
-}
-.ptg__swap {
-  animation: ptgIn 0.45s var(--ease-out) both;
-}
-@keyframes ptgIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.ptg__type {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  font-family: var(--font-head);
-  font-size: 18px;
-  font-weight: 700;
-}
-.ptg__type span {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-mute);
-}
-.ptg__price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px;
-  margin-top: 10px;
-  line-height: 1.1;
-}
-.ptg__price b {
-  font-family: var(--font-en);
-  font-size: clamp(44px, 5.4vw, 60px);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  font-variant-numeric: tabular-nums;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.ptg__price span {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink-sub);
-}
-.ptg__price small {
-  font-size: 12px;
-  font-weight: 500;
-}
-.ptg__sub {
-  margin-top: 6px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--edo-dark);
-}
-.ptg__rows {
-  margin: 20px 0 0;
-  border-top: 1px dashed var(--line);
-}
-.ptg__rows div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14.5px;
-}
-.ptg__rows dt {
-  color: var(--ink-sub);
-}
-.ptg__rows dt small {
-  display: block;
-  font-size: 12px;
-  color: var(--ink-mute);
-}
-.ptg__rows dd {
-  margin: 0;
-  font-weight: 700;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.ptg__rows .is-total dt {
-  font-weight: 700;
-  color: var(--edo-deep);
-}
-.ptg__rows .is-total b {
-  font-family: var(--font-en);
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--edo);
-}
-.ptg__note {
-  margin-top: 12px;
-  font-size: 12.5px;
-  color: var(--ink-mute);
-  line-height: 1.8;
-}
-.ptg__compare {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 32px 32px;
-  border-radius: var(--radius-xl);
-  background: #fff;
-  border: 1px solid var(--line);
-}
-.ptg__compare-title {
-  font-weight: 700;
-  font-size: 14.5px;
-  margin-bottom: 12px;
-}
-.ptg__compare .bar-row {
-  grid-template-columns: 56px 1fr 96px;
-  gap: 12px;
-}
-.ptg__saving {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius);
-  background: var(--edo-mist);
-  font-size: 14.5px;
-  line-height: 1.7;
-}
-.ptg__saving .icon {
-  flex: none;
-  margin-top: 3px;
-  color: var(--edo);
-}
-.ptg__saving b {
-  color: var(--edo);
-  font-size: 17px;
-}
-
-/* ページ追加オプション */
-.popt {
-  max-width: 760px;
-  margin: 0 auto;
-}
-.popt__lead {
-  text-align: center;
-  color: var(--ink-sub);
-  margin-bottom: 20px;
-}
-.popt__lead b {
-  color: var(--edo-deep);
-}
-.popt__list {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.popt__item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  padding: 20px 24px;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-}
-.popt__name b {
-  display: block;
-  font-size: 16.5px;
-}
-.popt__name small {
-  font-size: 13px;
-  color: var(--ink-mute);
-}
-.popt__price {
-  flex: none;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-sub);
-  white-space: nowrap;
-}
-.popt__price b {
-  font-family: var(--font-en);
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--edo-deep);
-  font-variant-numeric: tabular-nums;
-}
-.popt__price small {
-  font-size: 11px;
-  font-weight: 500;
-}
-.popt__price .popt__quote {
-  font-family: var(--font-head);
-  font-size: 18px;
-  color: var(--edo);
-}
-.popt__note {
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--ink-mute);
-  text-align: center;
-}
 .niko__item-pre {
   margin-right: 6px;
 }
@@ -5503,101 +5159,9 @@ textarea {
   color: var(--edo);
 }
 
-@media (max-width: 900px) {
-  .ptg__body {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 640px) {
-  .ptg__tab {
-    min-height: 56px;
-    flex-direction: column;
-    font-size: 15px;
-    border-radius: 20px;
-    padding: 6px 8px;
-  }
-  .ptg__switch {
-    border-radius: 26px;
-  }
-  .ptg__badge {
-    font-size: 11px;
-    padding: 1px 8px;
-  }
-  .ptg__card {
-    padding: 26px 18px 22px;
-  }
-  .ptg__compare {
-    padding: 22px 18px;
-  }
-  .ptg__compare .bar-row {
-    grid-template-columns: 52px 1fr 88px;
-    gap: 8px;
-    font-size: 13px;
-  }
-  .ptg__rows div {
-    flex-wrap: wrap;
-  }
-  .ptg__rows .is-total b {
-    font-size: 24px;
-  }
-  .popt__item {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px 18px;
-  }
-  .popt__price b {
-    font-size: 24px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ptg__swap {
-    animation: none;
-  }
-}
-
 /* =========================================================
-   お支払い方法（PaymentMethods／切り替えカード内）
+   お支払い方法（PaymentMethods）
    ========================================================= */
-.ptg__methods {
-  margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius);
-  background: var(--edo-mist);
-}
-.ptg__methods-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--edo-dark);
-  margin-bottom: 6px;
-}
-.ptg__methods ul {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13.5px;
-  line-height: 1.6;
-}
-.ptg__methods li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 12px;
-}
-.ptg__methods li b small {
-  font-weight: 500;
-  color: var(--ink-mute);
-}
-.ptg__methods li span {
-  color: var(--ink-sub);
-}
-.ptg__more {
-  margin-left: 6px;
-  color: var(--edo);
-  text-decoration: underline;
-  white-space: nowrap;
-}
 
 .pm {
   display: grid;
@@ -5769,9 +5333,7 @@ textarea {
   .pm__flow-wrap {
     padding: 22px 18px;
   }
-  .ptg__methods li {
-    flex-direction: column;
-  }
+
 }
 
 /* =========================================================
@@ -5979,4 +5541,727 @@ textarea {
   margin-top: 4px;
   color: var(--edo);
   text-decoration: underline;
+}
+
+/* =========================================================
+   新料金（初期0円・月額2,525円〜）：ファーストビューの料金
+   ========================================================= */
+.price-plate--duo {
+  grid-template-areas: 'head' 'duo' 'meta';
+  max-width: 560px;
+}
+.price-plate__duo {
+  grid-area: duo;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 4px 22px;
+  margin-top: 4px;
+}
+.price-plate__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.price-plate__cell + .price-plate__cell {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+.price-plate__cap {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--edo-dark);
+}
+.price-plate--duo .price-plate__price .count {
+  font-size: clamp(46px, 6vw, 80px);
+}
+.price-plate--duo .price-plate__meta span {
+  border-radius: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 640px) {
+  .price-plate__duo {
+    gap: 4px 14px;
+  }
+  .price-plate__cell + .price-plate__cell {
+    padding-left: 14px;
+  }
+  .price-plate--duo .price-plate__price .count {
+    font-size: clamp(42px, 13.5vw, 60px);
+  }
+  .price-plate--duo .price-plate__yen {
+    font-size: 17px;
+  }
+}
+
+/* ニコニコプラン：初期0円と月額を並べて表示 */
+.niko__duo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 8px 32px;
+  margin-top: 8px;
+}
+.niko__duo-item {
+  display: flex;
+  flex-direction: column;
+}
+.niko__duo .niko__label {
+  margin-top: 24px;
+}
+.niko__duo .niko__price .count {
+  font-size: clamp(64px, 8.6vw, 128px);
+}
+.niko__duo-item:first-child .niko__price .count {
+  font-size: clamp(52px, 6.6vw, 96px);
+}
+.niko__yen small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-sub);
+}
+@media (max-width: 640px) {
+  .niko__duo {
+    gap: 0 18px;
+  }
+  .niko__duo .niko__price .count {
+    font-size: clamp(52px, 16vw, 76px);
+  }
+  .niko__duo-item:first-child .niko__price .count {
+    font-size: clamp(44px, 12vw, 60px);
+  }
+  .niko__duo .niko__yen {
+    font-size: 18px;
+    margin-left: 4px;
+  }
+}
+
+/* 月額料金に含まれるサービス（10項目） */
+.includes__grid--10 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.section .includes:first-child {
+  margin-top: 0;
+}
+@media (max-width: 1100px) {
+  .includes__grid--10 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  .includes__grid--10 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 380px) {
+  .includes__grid--10 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .includes__grid--10 .include {
+    padding: 16px 12px;
+  }
+  .includes__grid--10 .include > span:last-child {
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   料金一覧・料金シミュレーター
+   ========================================================= */
+.price-zone {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 64px;
+}
+.section-title + .price-zone,
+.kk-sub + .price-zone {
+  margin-top: 0;
+}
+@media (max-width: 900px) {
+  .price-zone {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+  /* スマホでは操作できるシミュレーターを先に */
+  .price-zone .sim {
+    order: -1;
+  }
+}
+
+.ptable {
+  padding: 28px 28px 24px;
+  border-radius: var(--radius-xl);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.ptable__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+}
+.ptable__head span {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--edo-deep);
+}
+.ptable__head small {
+  font-size: 12.5px;
+  color: var(--ink-mute);
+}
+.ptable__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ptable__table thead th {
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.ptable__table thead th:last-child,
+.ptable__table td {
+  text-align: right;
+}
+.ptable__table tbody th,
+.ptable__table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.ptable__table tbody th {
+  font-weight: 700;
+  font-size: 15px;
+  text-align: left;
+  white-space: nowrap;
+}
+.ptable__table td {
+  font-size: 14px;
+  color: var(--ink-sub);
+  white-space: nowrap;
+}
+.ptable__table td b {
+  font-family: var(--font-en);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--edo-deep);
+  letter-spacing: -0.01em;
+  margin-right: 2px;
+}
+.ptable__table tbody tr:nth-child(even) {
+  background: var(--edo-mist);
+}
+.ptable__table tr.is-base {
+  background: var(--edo-pale);
+}
+.ptable__table tr.is-base td b {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ptable__tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+.ptable__note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-sub);
+  line-height: 1.8;
+}
+
+.sim {
+  position: relative;
+  padding: 32px 32px 28px;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box;
+  box-shadow: var(--shadow);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.sim__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--edo-deep);
+}
+.sim__head .icon {
+  color: var(--edo);
+}
+.sim__control {
+  margin-top: 18px;
+  padding: 20px 20px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--edo-mist);
+}
+.sim__label {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--edo-dark);
+}
+.sim__stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 8px;
+}
+.sim__btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--edo-light);
+  background: #fff;
+  color: var(--edo);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out), background 0.25s, color 0.25s, box-shadow 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.sim__btn:hover:not(:disabled) {
+  background: var(--edo);
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+.sim__btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.sim__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.sim__btn:focus-visible,
+.sim__range:focus-visible {
+  outline: 3px solid var(--logo-sky);
+  outline-offset: 3px;
+}
+.sim__pages {
+  min-width: 120px;
+  text-align: center;
+  line-height: 1;
+}
+.sim__pages b {
+  font-family: var(--font-en);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--edo-deep);
+  font-variant-numeric: tabular-nums;
+}
+.sim__pages span {
+  margin-left: 4px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--edo-deep);
+}
+.sim__range {
+  --fill: 0%;
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-top: 10px;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.sim__range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--edo) 0, #9b77cc var(--fill), var(--line) var(--fill));
+}
+.sim__range::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.sim__range::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--grad);
+}
+.sim__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--edo);
+  box-shadow: 0 6px 16px rgba(116, 83, 153, 0.35);
+}
+.sim__range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--edo);
+  box-shadow: 0 6px 16px rgba(116, 83, 153, 0.35);
+}
+.sim__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.sim__result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.sim__result > div {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.sim__result dt {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+.sim__result dt small {
+  font-weight: 500;
+  color: var(--ink-mute);
+}
+.sim__result dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--edo-deep);
+  font-variant-numeric: tabular-nums;
+}
+.sim__result dd b {
+  font-family: var(--font-en);
+  font-size: 24px;
+  font-weight: 800;
+  margin-right: 2px;
+}
+.sim__result .sim__main {
+  grid-column: 1 / -1;
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 18px 22px;
+  border: 0;
+  background: var(--grad-deep);
+  color: #fff;
+}
+.sim__result .sim__main dt,
+.sim__result .sim__main dt small {
+  color: #fff;
+  font-size: 14px;
+}
+.sim__result .sim__main dd {
+  color: #fff;
+  font-size: 18px;
+}
+.sim__result .sim__big {
+  font-size: clamp(44px, 6vw, 58px);
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #fff 0%, #e6d6f7 60%, #f3d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.04em;
+}
+.sim__formula {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+}
+.sim__over {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--edo-mist);
+  font-size: 13px;
+  color: var(--ink-sub);
+  transition: background 0.3s, color 0.3s;
+}
+.sim__over .icon {
+  flex: none;
+  color: var(--edo);
+}
+.sim__over.is-on {
+  background: var(--edo-pale);
+  color: var(--edo-deep);
+  font-weight: 700;
+}
+.sim__cta {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 18px;
+}
+.sim__note {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+@media (max-width: 640px) {
+  .ptable {
+    padding: 22px 16px 18px;
+  }
+  .ptable__table tbody th,
+  .ptable__table td {
+    padding: 10px 10px;
+  }
+  .sim {
+    padding: 24px 16px 20px;
+  }
+  .sim__control {
+    padding: 16px 14px 10px;
+  }
+  .sim__stepper {
+    gap: 14px;
+  }
+  .sim__result .sim__main {
+    padding: 16px 16px;
+  }
+  .sim__result > div {
+    padding: 12px 12px;
+  }
+  .sim__result dd b {
+    font-size: 21px;
+  }
+}
+
+/* =========================================================
+   無料サンプル制作
+   ========================================================= */
+.fs {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  background: var(--edo-ink);
+}
+.fs__bg {
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(ellipse 45% 55% at 15% 25%, rgba(155, 119, 204, 0.5), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 90% 80%, rgba(0, 173, 255, 0.18), transparent 70%),
+    var(--grad-deep);
+  animation: aurora 16s ease-in-out infinite alternate;
+}
+.fs__inner {
+  position: relative;
+}
+.fs__en {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lilac);
+}
+.fs__title {
+  margin: 14px 0 26px;
+  font-size: clamp(27px, 4.2vw, 46px);
+  line-height: 1.45;
+}
+.fs__text {
+  display: grid;
+  gap: 16px;
+  font-size: clamp(15px, 1.6vw, 17px);
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.86);
+}
+.fs__points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 36px 0 40px;
+  padding: 0;
+  list-style: none;
+}
+.fs__point {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px 12px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-weight: 700;
+  font-size: 16px;
+}
+.fs__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--edo);
+}
+@media (max-width: 640px) {
+  .fs__text br {
+    display: none;
+  }
+  .fs__text {
+    text-align: left;
+  }
+  .fs__points {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fs__point {
+    justify-content: flex-start;
+  }
+}
+
+/* =========================================================
+   制作の流れ（STEP1〜6）
+   ========================================================= */
+.flow6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.flow6__item {
+  position: relative;
+  padding: 28px 26px 26px;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.flow6__item.is-key {
+  border: 1.5px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box;
+  box-shadow: var(--shadow-glow);
+}
+.flow6__no {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--edo);
+}
+.flow6__no b {
+  font-size: 30px;
+  letter-spacing: 0;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.flow6__item h3 {
+  margin-top: 8px;
+  font-size: 18px;
+}
+.flow6__item p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--ink-sub);
+}
+.flow6 + .btn-row {
+  margin-top: 40px;
+}
+@media (max-width: 900px) {
+  .flow6 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .flow6 {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 20px;
+    border-left: 2px solid var(--edo-pale);
+  }
+  .flow6__item {
+    margin-bottom: 12px;
+    padding: 18px 18px 16px;
+  }
+  .flow6__item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 26px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--edo);
+  }
+  .flow6__item h3 {
+    font-size: 16.5px;
+  }
+}
+.sim__result .sim__year {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.niko__duo {
+  align-items: start;
+}
+.niko__duo .niko__label {
+  margin-top: 24px;
+}
+.niko__duo .niko__price {
+  flex-wrap: nowrap;
+}
+@media (max-width: 640px) {
+  .niko__duo .niko__price .count {
+    font-size: clamp(44px, 13vw, 60px);
+  }
+  .niko__duo-item:first-child .niko__price .count {
+    font-size: clamp(44px, 13vw, 60px);
+  }
+  .niko__duo .niko__yen {
+    font-size: 15px;
+  }
+}
+.niko__yen small {
+  white-space: nowrap;
 }

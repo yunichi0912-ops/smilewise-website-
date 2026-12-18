@@ -1,72 +1,76 @@
 import {
   nikoniko,
-  monthlyEquivalent,
-  monthlyYearTotal,
-  annualSaving,
-  firstYearTotal,
-  firstYearMonthlyTotal,
-  pageOptions,
-  pageOptionNote,
+  monthlyFor,
   paymentMethods,
   paymentProcedureNote,
   freeFixes,
   extraWorks,
-  fixNote,
   contractTerms,
-  nikonikoIncludes,
   price,
   yen,
 } from './pricing.js';
 
-/** ニコニコプランのよくある質問（料金ページ・ニコニコプランページに全件、トップページに先頭4件を表示） */
+/**
+ * ニコニコプランのよくある質問
+ * （トップページ・料金案内・ニコニコプランページに表示。トップページは先頭12件）
+ * ※ 未確定の契約条件・納期は書かないでください（決定後に追記）。
+ */
 export const nikonikoFaq = [
   {
-    q: '本当に初期制作費2,525円でホームページを作ってもらえますか？',
-    a: `はい。ニコニコプランの初期制作費は${price(nikoniko.initial)}です。別途、管理費（月払い${price(nikoniko.monthly)}／月、または年払い${price(nikoniko.annual)}／年）がかかります。最低契約期間は${nikoniko.minMonths}か月です。`,
+    q: '本当に初期制作費は0円ですか？',
+    a: `はい。${nikoniko.name}の初期制作費は${yen(nikoniko.initial)}円です。お支払いは月額料金のみで、1ページの場合は月額${price(nikoniko.base)}です。最低契約期間は${nikoniko.minMonths}ヶ月です。`,
   },
   {
-    q: '初年度と2年目以降は、それぞれいくらかかりますか？',
-    a: `初年度は、年払いの場合は初期制作費${price(nikoniko.initial)}と年払い${price(nikoniko.annual)}を合わせた${price(firstYearTotal)}、月払いの場合は初期制作費と月払い${yen(nikoniko.monthly)}円×12か月を合わせた${price(firstYearMonthlyTotal)}です。2年目以降は管理費のみで、年払いは年間${price(nikoniko.annual)}、月払いは月${price(nikoniko.monthly)}（年間${yen(monthlyYearTotal)}円）です。`,
+    q: '月額料金以外に費用はかかりますか？',
+    a: `独自ドメインの取得・更新費用とサーバー管理費は、月額料金に含まれています。銀行振込でお支払いの場合の振込手数料はお客様のご負担です。また、${extraWorks.join('、')}は別途お見積りとなります。費用が発生する作業は、事前にお見積りをお出しします。`,
   },
   {
-    q: '月払いと年払いは選べますか？どちらがお得ですか？',
-    a: `はい、管理費は月払い（${price(nikoniko.monthly)}／月）と年払い（${price(nikoniko.annual)}／年）からお選びいただけます。年払いは月換算${yen(monthlyEquivalent)}円で、月払い（年間${yen(monthlyYearTotal)}円）より年間${yen(annualSaving)}円お得です。最低契約期間は、どちらも${nikoniko.minMonths}か月です。`,
+    q: 'なぜ低価格で制作できるのですか？',
+    a: `初期制作費をいただかず、制作費と公開後の管理費を月額料金でお支払いいただく仕組み（最低契約期間${nikoniko.minMonths}ヶ月）にしているためです。また、ページ数に応じた料金なので、必要なページだけで無理なく始めていただけます。`,
   },
   {
-    q: '支払い方法は何がありますか？',
-    a: `クレジットカード決済（Stripe）と銀行振込からお選びいただけます。${paymentMethods.map((m) => `${m.label}の場合、月払いは${m.monthly}、年払いは${m.annual}です。`).join('')}${paymentProcedureNote}`,
+    q: '無料サンプルだけでも大丈夫ですか？',
+    a: 'はい、大丈夫です。サンプル制作は無料で、ご契約の義務はありません。完成イメージをご確認いただき、ご納得いただけた場合にのみご契約ください。',
   },
   {
-    q: '銀行振込の手数料や、支払い期日はどうなりますか？',
-    a: '銀行振込の振込手数料は、お客様のご負担となります。毎月の具体的なお支払い期日は、ご契約時にご案内します。',
+    q: '独自ドメインは料金に含まれますか？',
+    a: 'はい。独自ドメインの取得費用と、毎年の更新費用は月額料金に含まれています。',
   },
   {
-    q: '制作はいつから始まりますか？',
-    a: 'ご契約後、初回のご入金を確認したあとに制作を開始します。',
+    q: '既存のドメインは利用できますか？',
+    a: '現在お使いのドメインの登録先や管理者などの状況を確認したうえで、利用できるかどうかと必要な手続きをご案内します。まずはお気軽にご相談ください。',
+  },
+  {
+    q: '何ページ必要か分かりません。',
+    a: `ご安心ください。ヒアリングで事業内容やご希望を伺い、必要なページ構成を一緒に考えます。1ページ（月額${price(nikoniko.base)}）から始めて、あとからページを追加することもできます。料金シミュレーターや無料ホームページ診断も、目安としてご利用ください。`,
+  },
+  {
+    q: '公開後にページを追加できますか？',
+    a: `はい。追加1ページにつき月額${price(nikoniko.perPage)}で追加できます。たとえば1ページから3ページに増やした場合、月額は${price(monthlyFor(3))}です。料金が切り替わる時期は、ご相談の際にご案内します。`,
+  },
+  {
+    q: '更新や修正はお願いできますか？',
+    a: `はい。${freeFixes.join('、')}などの軽微な文章・画像修正は、月2回まで月額料金の範囲で対応します。大幅なデザイン変更や新しいページの制作などは、内容を確認のうえご案内します。`,
   },
   {
     q: '最低契約期間はありますか？',
-    a: `最低契約期間は${nikoniko.minMonths}か月です。${contractTerms.pendingNote}`,
+    a: `最低契約期間は${nikoniko.minMonths}ヶ月です。${contractTerms.pendingNote}`,
   },
   {
-    q: '何ページまで作ってもらえますか？',
-    a: `基本の制作ページ数は最大${nikoniko.maxPages}ページです。ページを追加する場合は、${pageOptions.map((o) => (o.price != null ? `${o.title}（${o.when}）が1ページ${price(o.price)}` : `${o.title}は個別見積もり`)).join('、')}です。${pageOptionNote}`,
+    q: '制作期間はどのくらいですか？',
+    a: 'ページ数や内容、原稿・写真のご準備状況によって異なります。ヒアリングの内容を確認したうえで、スケジュールをご案内します。',
   },
   {
-    q: 'ニコニコプランには何が含まれますか？',
-    a: `${nikonikoIncludes.map((i) => i.title).join('、')}が含まれます。軽微な修正は、無料修正の範囲内で回数制限なく対応します。`,
+    q: '全国対応していますか？',
+    a: `はい。北九州市・遠賀郡・筑豊地域を中心に、福岡県内・近隣エリアのご依頼に対応しています。そのほかの地域のお客様とは、電話・LINE・オンラインでお打ち合わせを行い、全国からのご依頼に対応しています。`,
   },
   {
-    q: '修正は何回まで無料ですか？',
-    a: `定められた範囲内の軽微な修正であれば、回数制限はありません。無料修正の範囲は、${freeFixes.join('、')}です。${fixNote}`,
+    q: '支払い方法は何がありますか？',
+    a: `クレジットカード決済（Stripe）と銀行振込からお選びいただけます。${paymentMethods.map((m) => `${m.label}の場合は${m.monthly}です。`).join('')}${paymentProcedureNote}`,
   },
   {
-    q: '別料金になるのはどんな作業ですか？',
-    a: `${extraWorks.join('、')}は別途お見積りとなります。`,
-  },
-  {
-    q: 'スマートフォンにも対応していますか？',
-    a: 'はい。スマートフォン・タブレットでも見やすいレイアウトで制作します。',
+    q: '制作はいつから始まりますか？',
+    a: '無料サンプルは、ご契約前に制作します。ご契約後の本制作は、初回のご入金を確認したあとに開始します。',
   },
   {
     q: 'Googleアナリティクスの設定はできますか？',

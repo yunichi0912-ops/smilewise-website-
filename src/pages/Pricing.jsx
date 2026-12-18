@@ -6,30 +6,22 @@ import Icon from '../components/Icon.jsx';
 import CountUp from '../components/CountUp.jsx';
 import CtaSection from '../components/CtaSection.jsx';
 import NikonikoFeature from '../components/NikonikoFeature.jsx';
-import PaymentToggle from '../components/PaymentToggle.jsx';
-import PageOptions from '../components/PageOptions.jsx';
+import PriceTable from '../components/PriceTable.jsx';
+import PriceSimulator from '../components/PriceSimulator.jsx';
+import FreeSample from '../components/FreeSample.jsx';
 import PaymentMethods from '../components/PaymentMethods.jsx';
 import ContractTerms from '../components/ContractTerms.jsx';
 import FixScope from '../components/FixScope.jsx';
 import FaqList from '../components/FaqList.jsx';
 import { services } from '../data/services.js';
 import { nikonikoFaq } from '../data/faq.js';
-import {
-  nikoniko,
-  monthlyEquivalent,
-  firstYearTotal,
-  firstYearMonthlyTotal,
-  annualSaving,
-  systemPrice,
-  yen,
-  TAX,
-} from '../data/pricing.js';
+import { nikoniko, monthlyFor, systemPrice, yen, TAX } from '../data/pricing.js';
 
 const toc = [
   { id: 'nikoniko', label: 'ニコニコプラン' },
-  { id: 'payment', label: '料金・初年度' },
+  { id: 'price', label: '料金一覧' },
+  { id: 'simulator', label: 'シミュレーター' },
   { id: 'methods', label: 'お支払い方法' },
-  { id: 'options', label: 'ページ追加' },
   { id: 'scope', label: '修正の範囲' },
   { id: 'contract', label: '契約条件' },
   { id: 'system', label: '業務管理システム' },
@@ -44,7 +36,7 @@ export default function Pricing() {
       <PageHero
         en="Price"
         title="料金案内"
-        lead="ホームページ制作は「ニコニコプラン」、業務の効率化は業務管理システムで。表示価格はすべて税込です。"
+        lead={`ホームページ制作は初期制作費${yen(nikoniko.initial)}円・月額${yen(nikoniko.base)}円〜の「${nikoniko.name}」。業務管理システム・デザイン制作は個別にお見積りします。表示価格はすべて税込です。`}
         crumbs={['料金案内']}
       />
 
@@ -66,31 +58,30 @@ export default function Pricing() {
                 <div>
                   <dt>初期制作費</dt>
                   <dd>
-                    <b>{yen(nikoniko.initial)}</b>円{TAX}
+                    <b>{yen(nikoniko.initial)}</b>円
                   </dd>
                 </div>
                 <div>
-                  <dt>管理費（年払い）</dt>
+                  <dt>基本料金（1ページ）</dt>
                   <dd>
-                    <b>{yen(nikoniko.annual)}</b>円／年{TAX}
-                    <em>月換算 {yen(monthlyEquivalent)}円・年間{yen(annualSaving)}円お得</em>
+                    <b>{yen(nikoniko.base)}</b>円／月{TAX}
                   </dd>
                 </div>
                 <div>
-                  <dt>管理費（月払い）</dt>
+                  <dt>追加1ページにつき</dt>
                   <dd>
-                    <b>{yen(nikoniko.monthly)}</b>円／月{TAX}
+                    <b>＋{yen(nikoniko.perPage)}</b>円／月{TAX}
                   </dd>
                 </div>
                 <div>
                   <dt>最低契約期間</dt>
                   <dd>
-                    <b>{nikoniko.minMonths}</b>か月
+                    <b>{nikoniko.minMonths}</b>ヶ月
                   </dd>
                 </div>
               </dl>
               <p className="po__total">
-                初年度総額　年払い <b>{yen(firstYearTotal)}円</b>／月払い <b>{yen(firstYearMonthlyTotal)}円</b>（税込）
+                例：3ページ 月額 <b>{yen(monthlyFor(3))}円</b>／5ページ 月額 <b>{yen(monthlyFor(5))}円</b>（税込）
               </p>
               <Link to="/nikoniko" className="text-link">
                 ニコニコプランの詳細を見る <Icon name="arrow" size={16} />
@@ -115,19 +106,22 @@ export default function Pricing() {
       {/* ニコニコプラン */}
       <section className="section section--niko" id="nikoniko">
         <div className="container">
-          <SectionTitle en="Website" lead="初期費用を抑えて、本格的なホームページを。公開後の軽微な修正は、管理費の範囲で回数制限なく対応します。">
+          <SectionTitle en="Website" lead={`初期制作費${yen(nikoniko.initial)}円で、本格的なホームページを。独自ドメイン・サーバー管理費込みの月額料金で、公開後の管理までお任せいただけます。`}>
             ホームページ制作「ニコニコプラン」
           </SectionTitle>
           <NikonikoFeature />
         </div>
       </section>
 
-      <section className="section section--tint" id="payment">
-        <div className="container container--mid">
-          <SectionTitle en="Payment" lead={`管理費は月払い・年払いからお選びいただけます。年払いなら年間${yen(annualSaving)}円お得です。`}>
-            月払い・年払いと初年度総額
+      <section className="section section--tint" id="price">
+        <div className="container">
+          <SectionTitle en="Price Table" lead={`月額料金 ＝ ${yen(nikoniko.base)}円 ＋（ページ数 − 1）× ${yen(nikoniko.perPage)}円。表示価格はすべて税込です。`}>
+            料金一覧と料金シミュレーター
           </SectionTitle>
-          <PaymentToggle />
+          <div className="price-zone">
+            <PriceTable />
+            <PriceSimulator />
+          </div>
         </div>
       </section>
       <section className="section" id="methods">
@@ -139,20 +133,13 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="section section--tint" id="options">
-        <div className="container container--mid">
-          <SectionTitle en="Page Option">
-            ページ追加オプション
-          </SectionTitle>
-          <PageOptions />
-        </div>
-      </section>
+      <FreeSample />
 
       {/* 修正範囲 */}
       <section className="section" id="scope">
         <div className="container container--mid">
-          <SectionTitle en="Update" lead="ニコニコプランでは、定められた範囲内の軽微な修正に回数制限なく対応します。">
-            無料修正の範囲と別途お見積り
+          <SectionTitle en="Update" lead="ニコニコプランでは、軽微な文章・画像の修正に月2回まで対応します。">
+            修正の範囲と別途お見積り
           </SectionTitle>
           <FixScope />
         </div>

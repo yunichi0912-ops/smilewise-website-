@@ -24,16 +24,10 @@ const yen = (n) => n.toLocaleString('ja-JP');
 // 表示してよい金額（料金データから自動生成）＋画面イメージのサンプル値
 const allowed = new Set(
   [
-    pricing.nikoniko.initial,
-    pricing.nikoniko.annual,
-    pricing.monthlyEquivalent,
-    pricing.firstYearTotal,
-    pricing.laterYears,
-    pricing.nikoniko.monthly,
-    pricing.monthlyYearTotal,
-    pricing.annualSaving,
-    pricing.firstYearMonthlyTotal,
-    ...pricing.pageOptions.filter((o) => o.price != null).map((o) => o.price),
+    pricing.nikoniko.base,
+    pricing.nikoniko.perPage,
+    // 料金シミュレーター・料金一覧で表示されうる月額と12か月合計（1〜上限ページ）
+    ...Array.from({ length: pricing.nikoniko.simMax }, (_, i) => [pricing.monthlyFor(i + 1), pricing.yearTotalFor(i + 1)]).flat(),
     pricing.systemPrice.from,
   ].map(yen),
 );

@@ -4,7 +4,7 @@
  * ※ 事実として確認できない実績・成果・数値は掲載しないでください。
  *   料金は src/data/pricing.js から表示します（ここに金額を直接書かない）。
  */
-import { nikoniko, pageOptions, yen, price } from './pricing.js';
+import { nikoniko, monthlyFor, yen, price } from './pricing.js';
 
 export const kitakyushuPath = '/kitakyushu-homepage/';
 
@@ -60,14 +60,11 @@ export const checklist = [
 ];
 
 /** 建設業・製造業向けホームページ制作でお手伝いできること（成果の約束ではありません） */
-const simplePage = pageOptions.find((o) => o.title === '簡易ページ');
 export const industryPoints = [
   {
     icon: 'helmet',
     title: '施工実績・製品事例のページ',
-    text: `現場写真や製品写真を中心に、仕事の内容が伝わるページを制作します。${
-      simplePage ? `事例紹介などの簡易ページは、${nikoniko.maxPages + 1}ページ目以降も1ページ${yen(simplePage.price)}円（税込）で追加できます。` : ''
-    }`,
+    text: `現場写真や製品写真を中心に、仕事の内容が伝わるページを制作します。事例のページは、追加1ページにつき月額${yen(nikoniko.perPage)}円（税込）で増やしていけます。`,
   },
   {
     icon: 'people',
@@ -91,14 +88,7 @@ export const industryPoints = [
   },
 ];
 
-/** 依頼の流れ（無料相談・無料デザイン案から） */
-export const steps = [
-  { title: '無料相談・無料診断', text: '電話・LINE・フォーム、または1分でできる無料ホームページ診断からどうぞ。' },
-  { title: '無料デザイン案', text: 'ご希望の方には、初回提案用の簡易デザイン案を無料でお作りします。' },
-  { title: 'お見積り・ご契約', text: '内容と料金をご確認いただいたうえでご契約。初回のご入金確認後に制作を始めます。' },
-  { title: '制作・公開', text: '原稿や写真の準備もご相談ください。確認を重ねながら制作し、公開します。' },
-  { title: '公開後の保守・修正', text: '軽微な文章・画像の修正は回数制限なし。サーバー・ドメインの管理も含まれます。' },
-];
+/** 依頼の流れは src/data/sample.js の flowSteps（STEP1〜6）を使います */
 
 /** このページのよくある質問 */
 export const kitakyushuFaq = [
@@ -108,20 +98,18 @@ export const kitakyushuFaq = [
   },
   {
     q: '費用はどのくらいかかりますか？',
-    a: `ホームページ制作「${nikoniko.name}」は初期制作費${price(nikoniko.initial)}、管理費は月払い${price(nikoniko.monthly)}／月、または年払い${price(nikoniko.annual)}／年です。最低契約期間は${nikoniko.minMonths}か月、基本の制作ページ数は最大${nikoniko.maxPages}ページです。`,
+    a: `ホームページ制作「${nikoniko.name}」は初期制作費${yen(nikoniko.initial)}円、月額${price(nikoniko.base)}からです。1ページ目は基本料金に含まれ、追加1ページにつき月額${price(nikoniko.perPage)}です（例：5ページで月額${price(monthlyFor(5))}）。独自ドメイン・サーバー管理費も月額料金に含まれます。最低契約期間は${nikoniko.minMonths}ヶ月です。`,
   },
   {
     q: '建設業の施工実績ページを増やしていけますか？',
-    a: `はい。基本の${nikoniko.maxPages}ページを超える場合は、ページ追加オプションで対応します。${pageOptions
-      .map((o) => (o.price != null ? `${o.title}（${o.when}）は1ページ${price(o.price)}` : `${o.title}は個別見積もり`))
-      .join('、')}です。`,
+    a: `はい。施工実績などのページは、公開後も追加1ページにつき月額${price(nikoniko.perPage)}で増やしていけます。料金が切り替わる時期は、ご相談の際にご案内します。`,
   },
   {
-    q: '無料デザイン案を頼むと、費用や契約は発生しますか？',
-    a: '無料診断・無料デザイン案のお申し込みで、ご契約やお支払いが発生することはありません。無料デザイン案は初回提案用の簡易的なデザイン案です。',
+    q: '無料サンプルを頼むと、費用や契約は発生しますか？',
+    a: 'サンプル制作は無料で、ご契約の義務はありません。完成イメージをご確認いただき、ご納得いただけた場合にのみご契約ください。無料ホームページ診断・無料デザイン案のお申し込みでも、ご契約やお支払いが発生することはありません。',
   },
   {
     q: 'ホームページを作れば、検索で上位に表示されますか？',
-    a: '検索順位は検索エンジン側が決めるため、上位表示をお約束することはできません。ニコニコプランでは、ページごとのタイトルや説明文などの基本的なSEO設定を行い、地域名や事業内容が伝わる構成で制作します。',
+    a: '検索順位は検索エンジン側が決めるため、上位表示をお約束することはできません。ニコニコプランでは、ページごとのタイトルや説明文などのSEO基本設定を行い、地域名や事業内容が伝わる構成で制作します。',
   },
 ];

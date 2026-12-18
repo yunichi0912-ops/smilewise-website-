@@ -2,10 +2,10 @@
  * 無料ホームページ診断（/diagnosis）の質問と、回答から診断結果を作るロジック
  *
  * 料金は src/data/pricing.js の値を使います（ここに金額を直接書かないでください）。
- * 標準料金（ニコニコプラン）で案内できるのは「会社・店舗ホームページ（最大5ページ）」のみです。
+ * 標準料金（ニコニコプラン：初期0円・月額は基本料金＋追加ページ）で案内できるのは「会社・店舗ホームページ」です。
  * LP・特殊な機能・プランの範囲を超える内容は、同じ料金と断定せず「個別見積もり」と表示します。
  */
-import { nikoniko, firstYearTotal, firstYearMonthlyTotal, annualSaving, pageOptions, extraWorks, yen } from './pricing.js';
+import { nikoniko, monthlyFor, extraWorks, yen } from './pricing.js';
 
 export const questions = [
   {
@@ -43,8 +43,8 @@ export const questions = [
     title: '公開の希望時期はいつ頃ですか？',
     options: [
       { value: 'asap', label: 'できるだけ早く' },
-      { value: 'month', label: '1か月以内' },
-      { value: 'quarter', label: '3か月以内' },
+      { value: 'month', label: '1ヶ月以内' },
+      { value: 'quarter', label: '3ヶ月以内' },
       { value: 'undecided', label: 'まだ決めていない' },
     ],
   },
@@ -84,8 +84,8 @@ const currentNotes = {
 /** 希望時期ごとの補足（具体的な納期は内容確認後にご案内） */
 const timingNotes = {
   asap: 'お急ぎの場合は、まず掲載内容を絞って早めに公開する進め方もご相談できます。具体的な公開日は内容を確認してからご案内します。',
-  month: '1か月以内の公開をご希望とのこと、原稿や写真のご準備状況を伺ってスケジュールをご提案します。',
-  quarter: '3か月以内であれば、内容をじっくり固めながら進められます。',
+  month: '1ヶ月以内の公開をご希望とのこと、原稿や写真のご準備状況を伺ってスケジュールをご提案します。',
+  quarter: '3ヶ月以内であれば、内容をじっくり固めながら進められます。',
   undecided: '時期が決まっていなくても大丈夫です。まずはデザイン案を見てからご検討ください。',
 };
 
@@ -93,24 +93,17 @@ const timingNotes = {
 export const standardPrices = {
   plan: nikoniko.name,
   initial: nikoniko.initial,
-  annual: nikoniko.annual,
-  monthly: nikoniko.monthly,
-  firstYear: firstYearTotal,
-  firstYearMonthly: firstYearMonthlyTotal,
-  saving: annualSaving,
-  payment: nikoniko.payment,
+  base: nikoniko.base,
+  perPage: nikoniko.perPage,
   minMonths: nikoniko.minMonths,
-  maxPages: nikoniko.maxPages,
+  monthlyFor,
 };
 
 /** 標準料金に含まれず「個別見積もり」となる主な内容 */
 export const quoteItems = ['LP（ランディングページ）制作', '特殊デザイン・機能', ...extraWorks.filter((w) => w !== '全面リニューアル')];
 
-/** ページ追加オプションの案内文（6ページ目以降） */
-export const pageOptionText = `${nikoniko.maxPages + 1}ページ目以降は、${pageOptions
-  .filter((o) => o.price != null)
-  .map((o) => `${o.title}1ページ${yen(o.price)}円（${o.when}）`)
-  .join('、')}で追加できます（税込・原則1回限りの制作費）。`;
+/** ページ数と料金の案内文 */
+export const pageOptionText = `ページ数は、追加1ページにつき月額${yen(nikoniko.perPage)}円（税込）で増やせます。`;
 
 /**
  * 回答から診断結果を作る
@@ -146,11 +139,11 @@ export function diagnose(a) {
     return {
       kind: 'renewal',
       title: 'ホームページのリニューアル（ニコニコプラン）',
-      summary: `今のサイトの内容を整理し、スマホで見やすいデザインの${nikoniko.maxPages}ページ以内のサイトとして新しく作り直す方法がおすすめです。`,
+      summary: '今のサイトの内容を整理し、必要なページにしぼって、スマホで見やすいデザインのサイトとして新しく作り直す方法がおすすめです。',
       pricing: 'standard',
       pages,
       points: plan.points,
-      notes: [...notes, `今のサイトのページ数が多い場合は、ページ追加オプションの料金がかかります。データの移行や特別な機能が必要な場合は、個別見積もりとなることがあります。`],
+      notes: [...notes, `今のサイトと同じページ数が必要な場合は、追加1ページにつき月額${yen(nikoniko.perPage)}円（税込）がかかります。データの移行や特別な機能が必要な場合は、個別見積もりとなることがあります。`],
     };
   }
 
@@ -159,8 +152,8 @@ export function diagnose(a) {
     title: a.type === 'undecided' ? '会社・店舗のホームページ（ニコニコプラン）から始めるのがおすすめ' : '会社・店舗のホームページ（ニコニコプラン）',
     summary:
       a.type === 'undecided'
-        ? `まずは事業の基本情報がそろった${nikoniko.maxPages}ページ以内のホームページを持つことで、名刺や求人・SNSからの紹介先として幅広く活用できます。`
-        : `事業の基本情報をそろえた${nikoniko.maxPages}ページ以内のホームページで、「${answerLabel('purpose', a.purpose)}」という目的に合わせた構成がおすすめです。`,
+        ? 'まずは事業の基本情報がそろったホームページを持つことで、名刺や求人・SNSからの紹介先として幅広く活用できます。'
+        : `事業の基本情報をそろえたホームページで、「${answerLabel('purpose', a.purpose)}」という目的に合わせた構成がおすすめです。`,
     pricing: 'standard',
     pages,
     points: plan.points,

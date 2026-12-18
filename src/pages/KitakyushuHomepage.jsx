@@ -3,14 +3,17 @@ import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import Icon from '../components/Icon.jsx';
-import PageOptions from '../components/PageOptions.jsx';
+import PriceTable from '../components/PriceTable.jsx';
+import PriceSimulator from '../components/PriceSimulator.jsx';
+import FlowSteps from '../components/FlowSteps.jsx';
 import WorksList from '../components/WorksList.jsx';
 import FaqList from '../components/FaqList.jsx';
 import DiagnosisBanner from '../components/DiagnosisBanner.jsx';
 import CtaSection from '../components/CtaSection.jsx';
 import { site } from '../data/site.js';
-import { nikoniko, nikonikoIncludes, firstYearTotal, firstYearMonthlyTotal, monthlyEquivalent, annualSaving, yen, TAX } from '../data/pricing.js';
-import { areas, checklist, industryPoints, steps, kitakyushuFaq } from '../data/kitakyushu.js';
+import { nikoniko, nikonikoIncludes, yen, TAX } from '../data/pricing.js';
+import { areas, checklist, industryPoints, kitakyushuFaq } from '../data/kitakyushu.js';
+import { sampleHref } from '../data/sample.js';
 
 /** 北九州市向けホームページ制作のご案内（/kitakyushu-homepage/） */
 export default function KitakyushuHomepage() {
@@ -63,7 +66,7 @@ export default function KitakyushuHomepage() {
       {/* 料金 */}
       <section className="section" id="price">
         <div className="container container--mid">
-          <SectionTitle en="Price" lead={`ホームページ制作は「${nikoniko.name}」でお受けしています。表示価格はすべて税込です。`}>
+          <SectionTitle en="Price" lead={`ホームページ制作は「${nikoniko.name}」でお受けしています。初期制作費${yen(nikoniko.initial)}円・月額${yen(nikoniko.base)}円から。表示価格はすべて税込です。`}>
             ホームページ制作の料金
           </SectionTitle>
           <Reveal className="kk-price">
@@ -71,35 +74,24 @@ export default function KitakyushuHomepage() {
               <div>
                 <dt>初期制作費</dt>
                 <dd>
-                  <b>{yen(nikoniko.initial)}</b>円{TAX}
-                </dd>
-              </div>
-              <div>
-                <dt>管理費（月払い）</dt>
-                <dd>
-                  <b>{yen(nikoniko.monthly)}</b>円／月{TAX}
-                </dd>
-              </div>
-              <div>
-                <dt>管理費（年払い）</dt>
-                <dd>
-                  <b>{yen(nikoniko.annual)}</b>円／年{TAX}
-                  <small>
-                    月換算{yen(monthlyEquivalent)}円・月払いより年間{yen(annualSaving)}円お得
-                  </small>
+                  <b>{yen(nikoniko.initial)}</b>円
                 </dd>
               </div>
               <div className="is-total">
-                <dt>初年度総額</dt>
+                <dt>月額料金（1ページ）</dt>
                 <dd>
-                  年払い <b>{yen(firstYearTotal)}</b>円／月払い <b>{yen(firstYearMonthlyTotal)}</b>円
+                  <b>{yen(nikoniko.base)}</b>円／月{TAX}
                 </dd>
               </div>
               <div>
-                <dt>最低契約期間・ページ数</dt>
+                <dt>ページ追加</dt>
                 <dd>
-                  {nikoniko.minMonths}か月・基本の制作ページ数は最大{nikoniko.maxPages}ページ
+                  追加1ページにつき <b>＋{yen(nikoniko.perPage)}</b>円／月{TAX}
                 </dd>
+              </div>
+              <div>
+                <dt>含まれる費用・契約期間</dt>
+                <dd>独自ドメイン・サーバー管理費込み／最低契約期間{nikoniko.minMonths}ヶ月</dd>
               </div>
             </dl>
             <p className="kk-price__links">
@@ -111,18 +103,21 @@ export default function KitakyushuHomepage() {
               </Link>
             </p>
           </Reveal>
-          <h3 className="kk-sub">ページを増やしたい場合</h3>
-          <PageOptions />
+          <h3 className="kk-sub">ページ数ごとの料金</h3>
+          <div className="price-zone price-zone--stack">
+            <PriceTable />
+            <PriceSimulator />
+          </div>
         </div>
       </section>
 
       {/* サービス内容 */}
       <section className="section section--tint" id="service">
         <div className="container">
-          <SectionTitle en="Service" lead="制作して終わりではなく、公開後の管理や修正まで含めたプランです。">
-            ホームページ制作のサービス内容
+          <SectionTitle en="Service" lead="制作して終わりではなく、公開後の管理や修正まで月額料金に含めたプランです。">
+            月額料金に含まれるサービス
           </SectionTitle>
-          <ul className="includes__grid">
+          <ul className="includes__grid includes__grid--10">
             {nikonikoIncludes.map((it, i) => (
               <Reveal as="li" key={it.title} className="include spot" delay={(i % 4) * 80}>
                 <span className="include__icon">
@@ -136,7 +131,7 @@ export default function KitakyushuHomepage() {
           <Reveal as="p" className="kk-related">
             あわせてご依頼いただけるもの：
             <Link to="/services#recruit">ランディングページ制作</Link>／
-            <Link to="/services#print">名刺・チラシ・パンフレット</Link>／
+            <Link to="/services#print">デザイン制作（名刺・チラシ・看板等）</Link>／
             <Link to="/card-order">名刺注文</Link>／
             <Link to="/system">業務管理システム開発・導入</Link>
           </Reveal>
@@ -187,25 +182,17 @@ export default function KitakyushuHomepage() {
       {/* 流れ */}
       <section className="section" id="flow">
         <div className="container">
-          <SectionTitle en="Flow" lead="まずは無料相談・無料診断から。無料デザイン案を見てからご検討いただけます。">
+          <SectionTitle en="Flow" lead="ご契約の前に、無料サンプルで完成イメージをご確認いただけます。">
             ご相談から公開までの流れ
           </SectionTitle>
-          <ol className="steps">
-            {steps.map((s, i) => (
-              <Reveal as="li" key={s.title} className="steps__item" delay={i * 90}>
-                <span className="steps__no">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <FlowSteps />
           <Reveal className="btn-row">
-            <Link to="/diagnosis" className="btn btn--primary btn--lg">
-              無料診断・無料デザイン案はこちら
+            <Link to={sampleHref} className="btn btn--primary btn--lg">
+              無料サンプルを依頼する
               <Icon name="arrow" size={18} />
             </Link>
-            <Link to="/contact?type=web" className="btn btn--outline btn--lg">
-              無料で相談する
+            <Link to="/diagnosis" className="btn btn--outline btn--lg">
+              無料ホームページ診断
             </Link>
           </Reveal>
         </div>

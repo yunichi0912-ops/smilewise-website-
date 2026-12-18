@@ -8,13 +8,17 @@ import CtaSection from '../components/CtaSection.jsx';
 import SystemMockup from '../components/SystemMockup.jsx';
 import BeforeAfter from '../components/BeforeAfter.jsx';
 import WorksList from '../components/WorksList.jsx';
-import NikonikoFeature from '../components/NikonikoFeature.jsx';
-import PaymentToggle from '../components/PaymentToggle.jsx';
+import NikonikoFeature, { IncludesGrid } from '../components/NikonikoFeature.jsx';
+import PriceTable from '../components/PriceTable.jsx';
+import PriceSimulator from '../components/PriceSimulator.jsx';
+import FreeSample from '../components/FreeSample.jsx';
+import FlowSteps from '../components/FlowSteps.jsx';
 import ServiceGrid from '../components/ServiceGrid.jsx';
 import FaqList from '../components/FaqList.jsx';
 import DiagnosisBanner from '../components/DiagnosisBanner.jsx';
 import AreaSection from '../components/AreaSection.jsx';
-import { systemPrice, annualSaving, yen, TAX } from '../data/pricing.js';
+import { nikoniko, systemPrice, yen, TAX } from '../data/pricing.js';
+import { sampleHref } from '../data/sample.js';
 import { nikonikoFaq } from '../data/faq.js';
 import { reasons } from '../data/reasons.js';
 
@@ -24,27 +28,74 @@ export default function Home() {
       {/* 1. ファーストビュー */}
       <Hero />
 
-      {/* 2. ニコニコプラン */}
+      {/* 2. ニコニコプラン（料金一覧・シミュレーター） */}
       <section className="section section--niko" id="nikoniko">
         <div className="container">
-          <SectionTitle en="Main Service 01" lead="初期費用を抑えて、本格的なホームページを。公開後の軽微な修正は、管理費の範囲で回数制限なく対応します。">
-            ホームページ制作「ニコニコプラン」
+          <SectionTitle en="Price" lead={`初期費用${yen(nikoniko.initial)}円・月額制（サブスク型）だから、格安でも本格的なホームページを持てます。初期制作費${yen(nikoniko.initial)}円、月額${yen(nikoniko.base)}円（税込）から。1ページ目は基本料金に含まれ、ページを追加するごとに月額${yen(nikoniko.perPage)}円（税込）です。`}>
+            ホームページ制作「ニコニコプラン」の料金
           </SectionTitle>
-          <NikonikoFeature />
+          <NikonikoFeature showIncludes={false} />
+          <div className="price-zone" id="price">
+            <PriceTable />
+            <PriceSimulator />
+          </div>
         </div>
       </section>
 
-      {/* 3. お支払い（月払い・年払い） */}
+      {/* 3. 月額料金に含まれるサービス */}
       <section className="section section--tint">
-        <div className="container container--mid">
-          <SectionTitle en="Payment" lead={`管理費のお支払いは、月払い・年払いからお選びいただけます。年払いなら年間${yen(annualSaving)}円お得です。`}>
-            月払い・年払いと初年度総額
+        <div className="container">
+          <SectionTitle en="All-in-One" lead="独自ドメインやサーバーの管理費も、すべて月額料金に含まれています。">
+            月額料金に含まれるサービス
           </SectionTitle>
-          <PaymentToggle methodsLink="/nikoniko#methods" />
+          <IncludesGrid title="" />
         </div>
       </section>
 
-      {/* 4. 業務管理システム */}
+      {/* 4. 無料サンプル */}
+      <FreeSample />
+
+      {/* 5. 制作の流れ */}
+      <section className="section" id="flow">
+        <div className="container">
+          <SectionTitle en="Flow" lead="ご契約の前に、無料サンプルで完成イメージをご確認いただけます。">
+            制作の流れ
+          </SectionTitle>
+          <FlowSteps />
+          <Reveal className="btn-row" delay={100}>
+            <Link to={sampleHref} className="btn btn--primary btn--lg">
+              無料サンプルを依頼する
+              <Icon name="arrow" size={18} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. 制作実績 */}
+      <section className="section section--tint">
+        <div className="container">
+          <SectionTitle en="Works">制作実績</SectionTitle>
+          <WorksList limit={3} />
+          <Reveal className="center mt-l">
+            <Link to="/works" className="btn btn--outline">
+              制作実績一覧へ
+              <Icon name="arrow" size={18} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 7. サービス一覧 */}
+      <section className="section">
+        <div className="container">
+          <SectionTitle en="Services" lead="ホームページ・ランディングページの制作から、名刺・チラシ・看板などのデザイン、業務管理システムの開発まで。">
+            SmileWiseのサービス
+          </SectionTitle>
+          <ServiceGrid />
+        </div>
+      </section>
+
+      {/* 8. 業務管理システム */}
       <section className="section dark-section">
         <div className="dark-section__bg" aria-hidden="true" />
         <div className="container">
@@ -96,17 +147,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. サービス一覧 */}
-      <section className="section">
-        <div className="container">
-          <SectionTitle en="Services" lead="Web・デザイン・業務システムまで、企業の課題にあわせてワンストップでご提案します。">
-            ホームページ制作からデザイン・業務システムまで
-          </SectionTitle>
-          <ServiceGrid />
-        </div>
-      </section>
-
-      {/* 6. 選ばれる理由 */}
+      {/* 9. 選ばれる理由 */}
       <section className="section section--tint">
         <div className="container">
           <SectionTitle en="Why SmileWise">SmileWiseが選ばれる理由</SectionTitle>
@@ -128,25 +169,11 @@ export default function Home() {
       {/* 対応エリア（北九州市向けページへ） */}
       <AreaSection />
 
-      {/* 7. 制作実績 */}
-      <section className="section">
-        <div className="container">
-          <SectionTitle en="Works">制作実績</SectionTitle>
-          <WorksList limit={3} />
-          <Reveal className="center mt-l">
-            <Link to="/works" className="btn btn--outline">
-              制作実績一覧へ
-              <Icon name="arrow" size={18} />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
       {/* よくある質問 */}
       <section className="section section--tint">
         <div className="container container--narrow">
-          <SectionTitle en="FAQ">ニコニコプランのよくある質問</SectionTitle>
-          <FaqList items={nikonikoFaq.slice(0, 4)} />
+          <SectionTitle en="FAQ">よくある質問</SectionTitle>
+          <FaqList items={nikonikoFaq.slice(0, 12)} />
           <Reveal className="center mt-l">
             <Link to="/nikoniko#faq" className="btn btn--outline">
               よくある質問をすべて見る
@@ -158,7 +185,7 @@ export default function Home() {
 
       <DiagnosisBanner />
 
-      {/* 8. お問い合わせ */}
+      {/* お問い合わせ */}
       <CtaSection />
     </>
   );

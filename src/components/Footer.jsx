@@ -50,6 +50,12 @@ export default function Footer() {
               <Link to="/contact" className="btn btn--outline-light">
                 お問い合わせフォーム
               </Link>
+              {site.instagramUrl && (
+                <a href={site.instagramUrl} className="btn btn--outline-light" target="_blank" rel="noopener noreferrer">
+                  <Icon name="instagram" size={20} />
+                  Instagram
+                </a>
+              )}
             </div>
           </div>
         </div>

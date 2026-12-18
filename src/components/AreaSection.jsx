@@ -9,8 +9,8 @@ export default function AreaSection({ tint = false }) {
   return (
     <section className={`section${tint ? ' section--tint' : ''}`} id="area">
       <div className="container container--mid">
-        <SectionTitle en="Area" lead="北九州市八幡西区を拠点に、北九州市内と周辺地域のホームページ制作に対応しています。電話・LINE・オンラインのほか、直接お会いしてのご相談にも対応します。">
-          北九州市と周辺地域のホームページ制作
+        <SectionTitle en="Area" lead="北九州市八幡西区を拠点に、北九州市内と遠賀郡、飯塚・直方など筑豊地域、福岡県内のホームページ制作に対応しています。電話・LINE・オンラインのほか、直接お会いしてのご相談にも対応します。">
+          北九州・筑豊・福岡のホームページ制作
         </SectionTitle>
         <Reveal as="ul" className="area-chips">
           {areas.map((a) => (

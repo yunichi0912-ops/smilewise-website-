@@ -92,46 +92,42 @@ function ResultView({ result }) {
         </h3>
         {result.pricing === 'standard' ? (
           <>
-            <p className="dg-price__plan">
-              標準料金：{standardPrices.plan}（最大{standardPrices.maxPages}ページ）
-            </p>
+            <p className="dg-price__plan">標準料金：{standardPrices.plan}</p>
             <dl className="dg-price__list">
               <div>
                 <dt>初期制作費</dt>
                 <dd>
-                  <b>{yen(standardPrices.initial)}</b>円<small>{TAX}</small>
+                  <b>{yen(standardPrices.initial)}</b>円
                 </dd>
               </div>
               <div>
                 <dt>
-                  管理費（年払い）<small>月払いより年間{yen(standardPrices.saving)}円お得</small>
+                  基本料金（月額）<small>1ページ目を含みます</small>
                 </dt>
                 <dd>
-                  <b>{yen(standardPrices.annual)}</b>円／年<small>{TAX}</small>
+                  <b>{yen(standardPrices.base)}</b>円／月<small>{TAX}</small>
                 </dd>
               </div>
               <div>
-                <dt>管理費（月払い）</dt>
+                <dt>追加1ページにつき</dt>
                 <dd>
-                  <b>{yen(standardPrices.monthly)}</b>円／月<small>{TAX}</small>
+                  <b>＋{yen(standardPrices.perPage)}</b>円／月<small>{TAX}</small>
                 </dd>
               </div>
-              <div className="is-total">
-                <dt>初年度総額（年払い）</dt>
-                <dd>
-                  <b>{yen(standardPrices.firstYear)}</b>円<small>{TAX}</small>
-                </dd>
-              </div>
-              <div>
-                <dt>初年度総額（月払い）</dt>
-                <dd>
-                  <b>{yen(standardPrices.firstYearMonthly)}</b>円<small>{TAX}</small>
-                </dd>
-              </div>
+              {result.pages && (
+                <div className="is-total">
+                  <dt>
+                    この構成例（{result.pages.length}ページ）の場合<small>月額の目安</small>
+                  </dt>
+                  <dd>
+                    <b>{yen(standardPrices.monthlyFor(result.pages.length))}</b>円／月<small>{TAX}</small>
+                  </dd>
+                </div>
+              )}
             </dl>
             <p className="dg-small">
-              ※ 最低契約期間は{standardPrices.minMonths}か月です。お支払いはクレジットカード決済（Stripe）または銀行振込で、お手続きはご契約時にご案内します。{pageOptionText}
-              <Link to="/nikoniko">プランの詳細を見る</Link>
+              ※ 最低契約期間は{standardPrices.minMonths}ヶ月です。独自ドメイン・サーバー管理費は月額料金に含まれます。お支払いはクレジットカード決済（Stripe）または銀行振込で、お手続きはご契約時にご案内します。{pageOptionText}
+              <Link to="/nikoniko#price">料金一覧・シミュレーターを見る</Link>
             </p>
           </>
         ) : (
@@ -356,7 +352,7 @@ export default function DiagnosisTool() {
       '希望・参考サイト': form.reference || '（未入力）',
       診断結果: questions.map((q) => `${q.title}\n→ ${answerLabel(q.id, answers[q.id])}`).join('\n\n'),
       おすすめ: result?.title ?? '',
-      料金区分: result?.pricing === 'standard' ? '標準料金（ニコニコプラン・月払い／年払い）' : '個別見積もり',
+      料金区分: result?.pricing === 'standard' ? `標準料金（ニコニコプラン・月額）／構成例${result?.pages?.length ?? ''}ページ` : '個別見積もり',
       個人情報の取り扱い: '利用目的・プライバシーポリシーに同意済み',
       email: form.email,
       _replyto: form.email,

@@ -13,7 +13,7 @@ const dist = path.join(root, 'dist');
 const serverEntry = path.join(root, 'dist-server', 'entry-server.js');
 
 const { render } = await import(pathToFileURL(serverEntry).href);
-const { pages, notFoundPage } = await import(pathToFileURL(path.join(root, 'src/data/seo.js')).href);
+const { pages, notFoundPage, nikonikoOffer } = await import(pathToFileURL(path.join(root, 'src/data/seo.js')).href);
 const { site } = await import(pathToFileURL(path.join(root, 'src/data/site.js')).href);
 
 const { resolveSiteUrl } = await import(pathToFileURL(path.join(root, 'scripts/site-url.mjs')).href);
@@ -55,27 +55,7 @@ const business = {
     '@type': 'OfferCatalog',
     name: 'サービス・料金',
     itemListElement: [
-      {
-        '@type': 'Offer',
-        name: `ホームページ制作「${pricing.nikoniko.name}」初期制作費`,
-        price: pricing.nikoniko.initial,
-        priceCurrency: 'JPY',
-        url: `${siteUrl}/nikoniko`,
-      },
-      {
-        '@type': 'Offer',
-        name: `${pricing.nikoniko.name} 管理費（年払い・1年）`,
-        price: pricing.nikoniko.annual,
-        priceCurrency: 'JPY',
-        url: `${siteUrl}/nikoniko`,
-      },
-      {
-        '@type': 'Offer',
-        name: `${pricing.nikoniko.name} 管理費（月払い・1か月）`,
-        price: pricing.nikoniko.monthly,
-        priceCurrency: 'JPY',
-        url: `${siteUrl}/nikoniko`,
-      },
+      nikonikoOffer(siteUrl),
       {
         '@type': 'Offer',
         name: '業務管理システム開発・導入（個別見積もり）',
