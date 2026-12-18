@@ -3,7 +3,7 @@
  * ビルド時の静的HTML生成（scripts/prerender.mjs）と、画面遷移時の <title> 更新の両方で使われます。
  */
 import { site } from './site.js';
-import { nikoniko, systemPrice, yen, price } from './pricing.js';
+import { nikoniko, yen, price } from './pricing.js';
 import { nikonikoFaq } from './faq.js';
 import { kitakyushuPath, kitakyushuFaq, areaNames } from './kitakyushu.js';
 
@@ -67,7 +67,7 @@ export const pages = [
   {
     path: '/system',
     title: `業務管理システム開発・導入｜北九州市・筑豊の企業向け${suffix}`,
-    description: `見積書・請求書、顧客・取引先、案件・工事進捗、売上・入金をひとつにまとめる業務管理システムを、北九州市・筑豊の建設業・製造業・中小企業向けにオーダーメイドで開発・導入します。${price(systemPrice.from, '〜')}（個別見積もり）。`,
+    description: `見積書・請求書、顧客・取引先、案件・工事進捗、売上・入金をひとつにまとめる業務管理システムを、北九州市・筑豊の建設業・製造業・中小企業向けにオーダーメイドで開発・導入します。料金は個別見積もり（ご相談無料）。`,
   },
   {
     path: '/works',
@@ -123,8 +123,8 @@ export const pages = [
   },
   {
     path: '/diagnosis',
-    title: `無料ホームページ診断・無料デザイン案｜北九州市・筑豊のホームページ制作${suffix}`,
-    description: `4つの質問に答えるだけで、あなたに合うホームページの種類と構成例、料金の目安がわかる無料診断。診断結果をもとに無料のデザイン案（簡易版）もお申し込みいただけます。お申し込みで契約・支払いは発生しません。北九州市・筑豊の${brand}。`,
+    title: `無料ホームページ診断・無料サンプル制作｜北九州市・筑豊のホームページ制作${suffix}`,
+    description: `4つの質問に答えるだけで、あなたに合うホームページの種類と構成例、料金の目安がわかる無料診断。診断結果をもとに無料サンプル制作もお申し込みいただけます。お申し込みで契約・支払いは発生しません。北九州市・筑豊の${brand}。`,
   },
   {
     path: '/card-order',

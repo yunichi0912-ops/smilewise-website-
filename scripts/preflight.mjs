@@ -24,6 +24,9 @@ if (isCloudflareProduction) {
   const diagnosisEndpoint = (process.env.VITE_DIAGNOSIS_FORM_ENDPOINT || '').trim();
   if (diagnosisEndpoint && !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(diagnosisEndpoint))
     problems.push(`環境変数 VITE_DIAGNOSIS_FORM_ENDPOINT の形式が正しくありません（${diagnosisEndpoint}）`);
+  const gaId = (process.env.VITE_GA_MEASUREMENT_ID || '').trim();
+  if (gaId && !/^G-[A-Z0-9]{4,}$/.test(gaId))
+    problems.push(`環境変数 VITE_GA_MEASUREMENT_ID の形式が正しくありません（${gaId}）。G-から始まる測定ID（例：G-XXXXXXXXXX）を入力してください`);
   if (problems.length) {
     console.error('\n✖ 本番ビルドを中止しました（未設定の項目があります）');
     problems.forEach((p) => console.error(`  - ${p}`));

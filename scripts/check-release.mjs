@@ -28,7 +28,6 @@ const allowed = new Set(
     pricing.nikoniko.perPage,
     // 料金シミュレーター・料金一覧で表示されうる月額と12か月合計（1〜上限ページ）
     ...Array.from({ length: pricing.nikoniko.simMax }, (_, i) => [pricing.monthlyFor(i + 1), pricing.yearTotalFor(i + 1)]).flat(),
-    pricing.systemPrice.from,
   ].map(yen),
 );
 allowed.add('3,240'); // 業務システム画面イメージのサンプル値

@@ -54,7 +54,7 @@ export const nikonikoOptions = [
  * 決済リンク・振込先口座はサイトに掲載せず、ご契約時に個別にご案内します。
  */
 export const paymentMethods = [
-  { id: 'card', label: 'クレジットカード決済', via: 'Stripe', monthly: '毎月の自動決済' },
+  { id: 'card', label: 'クレジットカード決済', via: 'Stripe', monthly: '毎月のクレジットカード決済（お手続きの方法はご契約時にご案内します）' },
   { id: 'bank', label: '銀行振込', via: '請求書', monthly: '毎月請求書を発行し、指定期日までにお振込み' },
 ];
 /** お支払いに関する共通事項 */
@@ -115,6 +115,6 @@ export const contractTerms = {
 
 export const systemPrice = {
   name: '業務管理システム開発・導入',
-  from: 150000, // 税込・〜（個別見積もり）
-  note: '税込・個別見積もり。機能や規模に応じてお見積りします。',
+  label: '個別見積もり',
+  note: '必要な機能や規模に応じて、ヒアリングのうえ個別にお見積りします。',
 };

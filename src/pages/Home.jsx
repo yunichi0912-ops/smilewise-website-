@@ -3,7 +3,6 @@ import Reveal from '../components/Reveal.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import Icon from '../components/Icon.jsx';
 import Hero from '../components/Hero.jsx';
-import CountUp from '../components/CountUp.jsx';
 import CtaSection from '../components/CtaSection.jsx';
 import SystemMockup from '../components/SystemMockup.jsx';
 import BeforeAfter from '../components/BeforeAfter.jsx';
@@ -17,7 +16,7 @@ import ServiceGrid from '../components/ServiceGrid.jsx';
 import FaqList from '../components/FaqList.jsx';
 import DiagnosisBanner from '../components/DiagnosisBanner.jsx';
 import AreaSection from '../components/AreaSection.jsx';
-import { nikoniko, systemPrice, yen, TAX } from '../data/pricing.js';
+import { nikoniko, systemPrice, yen } from '../data/pricing.js';
 import { sampleHref } from '../data/sample.js';
 import { nikonikoFaq } from '../data/faq.js';
 import { reasons } from '../data/reasons.js';
@@ -118,10 +117,7 @@ export default function Home() {
               </Reveal>
               <Reveal className="sysx__price" delay={220}>
                 <span className="sysx__price-label">業務管理システム開発・導入</span>
-                <span className="sysx__price-value">
-                  <CountUp value={systemPrice.from} />
-                  <small>円〜{TAX}</small>
-                </span>
+                <span className="sysx__price-value sysx__price-value--quote">{systemPrice.label}</span>
                 <span className="sysx__price-note">{systemPrice.note}</span>
               </Reveal>
             </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Icon from './Icon.jsx';
+import { track } from '../lib/analytics.js';
 import { site, telHref } from '../data/site.js';
 import { nikoniko, monthlyFor, yen } from '../data/pricing.js';
 
@@ -124,6 +125,8 @@ export default function ContactForm() {
         // eslint-disable-next-line no-console
         console.info('[テストモード] お問い合わせ内容（実際には送信されていません）', payload);
       }
+      // 計測：送信成功（ご相談内容の種類だけ。入力内容は送らない）
+      if (ENDPOINT) track('contact_submit_success', { form_name: 'contact', inquiry_type: values.type });
       setStatus('done');
       setValues(initial);
       window.scrollTo({ top: document.getElementById('contact-form')?.offsetTop - 120 || 0, behavior: 'smooth' });

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { findPage } from '../data/seo.js';
+import { trackPageView } from '../lib/analytics.js';
 
 const setMeta = (selector, attr, value) => {
   const el = document.head.querySelector(selector);
@@ -31,6 +32,7 @@ export default function RouteEffects() {
     setMeta('meta[property="og:description"]', 'content', page.description);
     setMeta('meta[property="og:url"]', 'content', base + page.path);
     setMeta('link[rel="canonical"]', 'href', base + page.path);
+    trackPageView(pathname);
   }, [pathname]);
 
   return null;

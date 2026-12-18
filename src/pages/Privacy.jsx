@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import CtaSection from '../components/CtaSection.jsx';
 import { site, telHref, mailHref } from '../data/site.js';
+import { GA_ID } from '../lib/analytics.js';
 
 /**
  * プライバシーポリシー
@@ -40,7 +41,7 @@ export default function Privacy() {
           <p>当事業者は、適正な手段により、次の個人情報を取得します。</p>
           <ul>
             <li>お問い合わせフォームにご入力いただいた情報（会社名・屋号、氏名、メールアドレス、電話番号、ご相談内容など）</li>
-            <li>無料ホームページ診断・無料デザイン案の申し込みフォームにご入力いただいた情報（会社名、業種、氏名、メールアドレス、電話番号、現在のサイトURL、ご希望・参考サイト、診断の回答など）</li>
+            <li>無料ホームページ診断・無料サンプル制作の申し込みフォームにご入力いただいた情報（会社名、業種、氏名、メールアドレス、電話番号、現在のサイトURL、ご希望・参考サイト、診断の回答など）</li>
             <li>名刺注文フォームにご入力いただいた情報（会社名、ご担当者名、電話番号、メールアドレス、名刺に印刷する方の氏名、ご注文内容など）</li>
             <li>お電話・LINE・メールなどでのやりとりの中でご提供いただいた情報</li>
             <li>ご契約・お見積り・制作の過程でご提供いただいた情報</li>
@@ -52,7 +53,7 @@ export default function Privacy() {
             <li>お問い合わせ・ご相談への回答、ご連絡のため</li>
             <li>お見積り・ご提案、契約の締結および履行のため</li>
             <li>料金のご請求（請求書の発行を含む）、ご入金の確認のため</li>
-            <li>無料デザイン案の作成・ご提案、およびお申し込み内容に関するご連絡のため</li>
+            <li>無料サンプルの制作・ご提案、およびお申し込み内容に関するご連絡のため</li>
             <li>制作したホームページ・システムの管理・運用・修正対応のため</li>
             <li>ご注文いただいた名刺などの印刷物の制作・お届け、お支払い方法のご案内のため</li>
             <li>当事業者のサービスに関するご案内のため</li>
@@ -80,7 +81,7 @@ export default function Privacy() {
               </thead>
               <tbody>
                 <tr>
-                  <td>お問い合わせフォーム・名刺注文フォーム・無料デザイン案申し込みフォームの送信（Formspree）</td>
+                  <td>お問い合わせフォーム・名刺注文フォーム・無料サンプル制作申し込みフォームの送信（Formspree）</td>
                   <td>Formspree, Inc.（アメリカ合衆国）</td>
                   <td>フォームにご入力いただいた情報</td>
                 </tr>
@@ -99,6 +100,13 @@ export default function Privacy() {
                   <td>Google LLC（アメリカ合衆国）</td>
                   <td>IPアドレスなどの閲覧情報</td>
                 </tr>
+                {GA_ID && (
+                  <tr>
+                    <td>アクセス解析（Googleアナリティクス）</td>
+                    <td>Google LLC（アメリカ合衆国）</td>
+                    <td>閲覧したページ、ボタンの利用状況、Cookie等の識別子、IPアドレスなどの閲覧情報（氏名・連絡先などフォームの入力内容は送信しません）</td>
+                  </tr>
+                )}
                 <tr>
                   <td>LINEでのご相談（LINE公式アカウント等）</td>
                   <td>LINEヤフー株式会社（日本）</td>
@@ -116,9 +124,28 @@ export default function Privacy() {
           </p>
 
           <h2>6. Cookie等について</h2>
-          <p>
-            当サイトでは現在、アクセス解析ツールや広告配信を目的としたCookieは使用していません。今後これらを導入する場合は、本ポリシーを改定してお知らせします。
-          </p>
+          {GA_ID ? (
+            <>
+              <p>
+                当サイトでは、サイトの利用状況を把握し改善に役立てるため、Google LLC のアクセス解析ツール「Googleアナリティクス」を利用しています。Googleアナリティクスは、Cookie等を使用して、閲覧したページやボタンの利用状況などの情報を収集します。この情報に、お名前・メールアドレス・電話番号などフォームにご入力いただいた内容は含まれません。また、広告配信を目的としたCookieは使用していません。
+              </p>
+              <p>
+                Googleアナリティクスによる情報の収集を望まない場合は、ブラウザの設定でCookieを無効にするか、Googleが提供する
+                <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer">
+                  Googleアナリティクス オプトアウト アドオン
+                </a>
+                をご利用ください。Googleによる情報の取り扱いについては、
+                <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">
+                  Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用
+                </a>
+                をご参照ください。
+              </p>
+            </>
+          ) : (
+            <p>
+              当サイトでは現在、アクセス解析ツールや広告配信を目的としたCookieは使用していません。今後これらを導入する場合は、本ポリシーを改定してお知らせします。
+            </p>
+          )}
 
           <h2>7. 安全管理措置</h2>
           <p>当事業者は、取り扱う個人情報の漏えい・滅失・毀損を防止するため、次のような安全管理措置を講じます。</p>

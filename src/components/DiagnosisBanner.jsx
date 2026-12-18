@@ -14,7 +14,7 @@ export default function DiagnosisBanner() {
               4つの質問で、あなたに合うホームページがわかる
               <span>無料ホームページ診断</span>
             </h2>
-            <p>所要時間は約1分。診断結果をもとに、無料のデザイン案もお申し込みいただけます。診断だけのご利用もできます。</p>
+            <p>所要時間は約1分。診断結果をもとに、無料サンプル制作もお申し込みいただけます。診断だけのご利用もできます。</p>
           </div>
           <Link to="/diagnosis" className="btn btn--primary btn--lg">
             無料で診断する

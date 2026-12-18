@@ -50,7 +50,7 @@ const business = {
     name,
   })),
   knowsAbout: site.businesses,
-  ...(site.lineUrl ? { sameAs: [site.lineUrl] } : {}),
+  ...([site.lineUrl, site.instagramUrl].some(Boolean) ? { sameAs: [site.lineUrl, site.instagramUrl].filter(Boolean) } : {}),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'サービス・料金',
@@ -59,7 +59,7 @@ const business = {
       {
         '@type': 'Offer',
         name: '業務管理システム開発・導入（個別見積もり）',
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: pricing.systemPrice.from, priceCurrency: 'JPY' },
+        description: pricing.systemPrice.note,
         url: `${siteUrl}/system`,
       },
     ],

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter, MemoryRouter } from 'react-router-dom';
 import App from './App.jsx';
+import { initAnalytics } from './lib/analytics.js';
 import './styles/parts.css';
 import './styles/global.css';
 
@@ -15,6 +16,9 @@ const app = (
     </Router>
   </StrictMode>
 );
+
+// Googleアナリティクス（測定IDが設定されている場合のみ）
+initAnalytics();
 
 const root = document.getElementById('root');
 const clean = (p) => p.replace(/\/+$/, '') || '/';

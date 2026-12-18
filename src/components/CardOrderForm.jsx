@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
+import { track } from '../lib/analytics.js';
 import { site, telHref } from '../data/site.js';
 import {
   paperTypes,
@@ -234,6 +235,7 @@ export default function CardOrderForm() {
         await new Promise((r) => setTimeout(r, 800));
         console.info('[テストモード] 名刺注文の内容（実際には送信されていません）', payload);
       }
+      if (ENDPOINT) track('contact_submit_success', { form_name: 'card_order' });
       setDone({ id: orderId.current, test: !ENDPOINT, email: orderer.email });
       setStep('done');
       try {

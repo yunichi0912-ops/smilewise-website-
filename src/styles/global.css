@@ -4974,7 +4974,7 @@ textarea {
   content: '※ ';
 }
 
-/* 無料デザイン案の案内 */
+/* 無料サンプル制作の案内（診断結果） */
 .dg-offer {
   padding: 28px 26px;
   border-radius: var(--radius-lg);
@@ -6264,4 +6264,27 @@ textarea {
 }
 .niko__yen small {
   white-space: nowrap;
+}
+
+/* 業務管理システム：料金は「個別見積もり」の文字で表示 */
+.sysx__price-value--quote,
+.po__big--quote,
+.sys-price__amount--quote,
+.sys-hero__price strong.sys-hero__quote {
+  font-family: var(--font-head) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.sysx__price-value--quote {
+  font-size: clamp(26px, 3vw, 34px);
+}
+.po__big--quote {
+  font-size: clamp(30px, 3.4vw, 40px);
+}
+.sys-price__amount--quote {
+  font-size: clamp(30px, 4vw, 42px);
+}
+.sys-hero__price strong.sys-hero__quote {
+  font-size: 26px;
 }

@@ -15,7 +15,7 @@ React + Vite で作られており、ビルド時に全ページの静的HTMLを
 | `/pricing` | 料金案内 |
 | `/about` | 事業概要 |
 | `/kitakyushu-homepage/` | 北九州市のホームページ制作（対応エリア・料金・建設業/製造業向け・FAQ）※末尾スラッシュ付きが正式URL |
-| `/diagnosis` | 無料ホームページ診断・無料デザイン案の申し込み |
+| `/diagnosis` | 無料ホームページ診断・無料サンプル制作の申し込み |
 | `/card-order` | 名刺注文フォーム |
 | `/contact` | お問い合わせ |
 | `/privacy` | プライバシーポリシー |
@@ -37,7 +37,7 @@ React + Vite で作られており、ビルド時に全ページの静的HTMLを
 | 月額料金に含まれる費用 | 独自ドメインの取得・更新費用、サーバー管理費 |
 | 軽微な文章・画像修正 | 月2回まで |
 | 最低契約期間 | 12ヶ月 |
-| 業務管理システム開発・導入 | 個別見積もり（目安 150,000円〜・税込） |
+| 業務管理システム開発・導入 | 個別見積もり（`systemPrice.label`。金額は表示しません） |
 | デザイン制作（名刺・チラシ・看板等） | 個別見積もり（名刺は注文フォームの料金表） |
 
 - 月額料金に含まれるサービス（10項目・アイコン付き）：`nikonikoIncludes`
@@ -134,7 +134,8 @@ JSON の POST を受け付けるサービスであれば、Formspree 以外（Ge
 | --- | --- | --- |
 | `SITE_URL` | `https://smilewise-website.pages.dev` | 公開URL（末尾スラッシュなし）。独自ドメインにしたら変更 |
 | `VITE_FORM_ENDPOINT` | `https://formspree.io/f/mbgdpdvq` | お問い合わせフォームの送信先（Formspree。通知先 smilewise1111@gmail.com） |
-| `VITE_DIAGNOSIS_FORM_ENDPOINT` | （任意）`https://formspree.io/f/xxxxxxx` | 無料デザイン案申し込みの送信先。未設定なら `VITE_FORM_ENDPOINT` に送信 |
+| `VITE_DIAGNOSIS_FORM_ENDPOINT` | （任意）`https://formspree.io/f/xxxxxxx` | 無料サンプル制作申し込みの送信先。未設定なら `VITE_FORM_ENDPOINT` に送信 |
+| `VITE_GA_MEASUREMENT_ID` | （任意）`G-XXXXXXXXXX` | Googleアナリティクス（GA4）の測定ID。設定すると計測を開始し、プライバシーポリシーのCookieの説明も自動で切り替わります。未設定なら計測用スクリプトは読み込みません |
 | `NODE_VERSION` | `22` | ビルドに使う Node.js（`.node-version` でも指定済み） |
 
 - ページは `about.html` のように出力され、Cloudflare Pages では `/about`（末尾スラッシュなし）で表示されます。`/about/` や `/about.html` は自動で `/about` に転送されます。
@@ -181,13 +182,31 @@ npm run build && npm run check
 - 決済はフォームでは行いません。注文確認後に Stripe の決済リンクを LINE またはメールで個別に送る運用です。
 - 注文者への受付完了メール（自動返信）は Formspree の「Autoresponse」機能で設定します（利用できるプランは Formspree の料金ページで確認してください）。
 
-## 無料ホームページ診断・無料デザイン案（/diagnosis）
+## 無料ホームページ診断・無料サンプル制作（/diagnosis）
 
 - 質問・選択肢・診断結果の内容：`src/data/diagnosis.js`（料金は `src/data/pricing.js` から自動表示。金額を直接書かない）
 - 画面本体：`src/components/DiagnosisTool.jsx`（4問 → 診断結果 → 申し込み入力 → 確認 → 送信完了）
 - 標準料金（初期制作費0円・月額2,525円〜、追加1ページ月額1,000円。構成例のページ数での月額の目安も表示）を表示するのは「会社・店舗HP」「リニューアル」「未定」の結果のみ。LPと特殊デザイン・機能・予約/決済機能などは「個別見積もり」と表示します。
 - 「診断だけで終了する」を選んだ場合、回答はどこにも送信されません。
-- 送信先：`VITE_DIAGNOSIS_FORM_ENDPOINT`（専用の Formspree フォーム、任意）→ 未設定なら `VITE_FORM_ENDPOINT`。診断の回答とフォーム入力をまとめて1通で送信し、件名は「【無料デザイン案】会社名 様（ニコニコプラン／個別見積もり）受付番号」です。
+- 送信先：`VITE_DIAGNOSIS_FORM_ENDPOINT`（専用の Formspree フォーム、任意）→ 未設定なら `VITE_FORM_ENDPOINT`。診断の回答とフォーム入力をまとめて1通で送信し、件名は「【無料サンプル制作】会社名 様（ニコニコプラン／個別見積もり）受付番号」です。
 - Formspree のフォームURLは公開されても問題ない値です。APIキーなどの秘密情報はフロントエンドに入れていません。
 - 対策：隠し項目と4秒未満の送信を機械送信として破棄、二重送信防止、送信失敗時は入力を残して再送信可能（同じ受付番号）、回答途中の内容をブラウザに一時保存。
 - 入口：トップのメイン画面下のリンク、トップ・ニコニコプラン・お問い合わせページの案内枠、フッターのメニュー。
+
+## Googleアナリティクス（GA4）
+
+- Cloudflare Pages の「設定 → 環境変数」に `VITE_GA_MEASUREMENT_ID`（GA4 の「データストリーム」に表示される `G-` から始まる測定ID）を登録して再デプロイするだけで有効になります。
+- 処理：`src/lib/analytics.js`。ページ表示（画面遷移ごと）と次のイベントを送信します。
+
+| イベント名 | 内容 | 主なパラメータ |
+| --- | --- | --- |
+| `phone_click` | 電話リンクのタップ | `link_area`（header / footer / floating_bar / hero / セクションID） |
+| `line_click` | 公式LINEリンクのタップ | `link_area` |
+| `instagram_click` | Instagramリンクのタップ | `link_area` |
+| `sample_request_click` | 「無料サンプルを依頼する」等のボタン、診断結果の「無料サンプル制作を申し込む」 | `link_area` |
+| `simulator_change` | 料金シミュレーターのページ数変更（操作が止まってから1回） | `pages` / `value`（月額） |
+| `simulator_consult_click` | シミュレーターの「この内容で無料相談する」 | `pages` |
+| `contact_submit_success` | フォーム送信成功（テストモード・迷惑送信判定時は送信しない） | `form_name`（contact / diagnosis_sample / card_order）、`inquiry_type` |
+
+- 個人情報は送信しません（フォームの入力内容・電話番号・URLのクエリ等は送らない。Googleシグナル・広告のパーソナライズは無効）。
+- GA4 の管理画面で `contact_submit_success` などを「キーイベント」に設定すると、お問い合わせ数として集計できます。

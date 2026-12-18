@@ -3,7 +3,6 @@ import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import Icon from '../components/Icon.jsx';
-import CountUp from '../components/CountUp.jsx';
 import CtaSection from '../components/CtaSection.jsx';
 import NikonikoFeature from '../components/NikonikoFeature.jsx';
 import PriceTable from '../components/PriceTable.jsx';
@@ -90,10 +89,7 @@ export default function Pricing() {
             <Reveal className="po po--dark spot" delay={120}>
               <span className="po__tag">業務管理システム開発・導入</span>
               <p className="po__name">オーダーメイド</p>
-              <p className="po__big">
-                <CountUp value={systemPrice.from} />
-                <small>円〜{TAX}</small>
-              </p>
+              <p className="po__big po__big--quote">{systemPrice.label}</p>
               <p className="po__note">{systemPrice.note}</p>
               <a href="#system" className="text-link text-link--light">
                 詳細を見る <Icon name="arrow" size={16} />
@@ -160,11 +156,8 @@ export default function Pricing() {
           <Reveal className="sys-price spot">
             <div className="sys-price__main">
               <p className="sys-price__name">業務管理システム開発・導入</p>
-              <p className="sys-price__amount">
-                <CountUp value={systemPrice.from} />
-                <span>円〜</span>
-              </p>
-              <p className="sys-price__ref">税込・個別見積もり</p>
+              <p className="sys-price__amount sys-price__amount--quote">{systemPrice.label}</p>
+              <p className="sys-price__ref">ご相談・お見積りは無料です</p>
             </div>
             <div className="sys-price__body">
               <p>

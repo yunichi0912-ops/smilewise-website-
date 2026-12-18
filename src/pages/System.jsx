@@ -3,8 +3,7 @@ import Reveal from '../components/Reveal.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import Icon from '../components/Icon.jsx';
 import CtaSection from '../components/CtaSection.jsx';
-import CountUp from '../components/CountUp.jsx';
-import { systemPrice, yen, TAX } from '../data/pricing.js';
+import { systemPrice } from '../data/pricing.js';
 import SystemMockup from '../components/SystemMockup.jsx';
 import BeforeAfter from '../components/BeforeAfter.jsx';
 import {
@@ -61,11 +60,8 @@ export default function System() {
               <ContactButton variant="white" />
               <a href="#price" className="sys-hero__price">
                 <span>導入費用</span>
-                <strong>
-                  {yen(systemPrice.from)}
-                  <small>円〜{TAX}</small>
-                </strong>
-                <em>個別見積もり</em>
+                <strong className="sys-hero__quote">{systemPrice.label}</strong>
+                <em>ご相談無料</em>
               </a>
             </div>
           </div>
@@ -194,11 +190,8 @@ export default function System() {
           <Reveal className="sys-price spot">
             <div className="sys-price__main">
               <p className="sys-price__name">業務管理システム開発・導入</p>
-              <p className="sys-price__amount">
-                <CountUp value={systemPrice.from} />
-                <span>円〜</span>
-              </p>
-              <p className="sys-price__ref">税込・個別見積もり</p>
+              <p className="sys-price__amount sys-price__amount--quote">{systemPrice.label}</p>
+              <p className="sys-price__ref">ご相談・お見積りは無料です</p>
             </div>
             <div className="sys-price__body">
               <p>

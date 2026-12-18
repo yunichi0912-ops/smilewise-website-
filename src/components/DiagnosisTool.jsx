@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
+import { track } from '../lib/analytics.js';
 import { site, telHref } from '../data/site.js';
 import { yen, TAX } from '../data/pricing.js';
 import { questions, answerLabel, diagnose, standardPrices, quoteItems, pageOptionText } from '../data/diagnosis.js';
 
 /**
- * 無料ホームページ診断（4問）→ 診断結果 → 無料デザイン案の申し込み（入力 → 確認 → 送信完了）
+ * 無料ホームページ診断（4問）→ 診断結果 → 無料サンプル制作の申し込み（入力 → 確認 → 送信完了）
  *
- * 送信先：環境変数 VITE_DIAGNOSIS_FORM_ENDPOINT（診断・デザイン提案用の Formspree フォーム）。
+ * 送信先：環境変数 VITE_DIAGNOSIS_FORM_ENDPOINT（診断・無料サンプル制作用の Formspree フォーム）。
  * 未設定の場合は、お問い合わせフォームと同じ VITE_FORM_ENDPOINT に送信します。
  * どちらも未設定の場合は「テストモード」（送信せずに完了画面まで確認できる）になります。
  * ※ Formspree のフォームURLは公開されても問題のない値です（APIキーなどの秘密情報は使いません）。
@@ -157,21 +158,21 @@ function ResultView({ result }) {
   );
 }
 
-/** 無料デザイン案・個人情報についての説明（申し込み画面と確認画面で共通） */
+/** 無料サンプル制作・個人情報についての説明（申し込み画面と確認画面で共通） */
 function ProposalNotes() {
   return (
     <ul className="dg-terms">
       <li>
         <Icon name="pen" size={18} />
         <span>
-          無料デザイン案は、<b>初回のご提案用の簡易的なデザイン案</b>
-          （トップページのイメージ）です。完成したホームページの公開や、無条件での提供をお約束するものではありません。
+          無料サンプル制作は、<b>ご契約前に完成イメージをご確認いただくためのもの</b>
+          です。サンプルの内容・範囲は、ヒアリングの内容に合わせてご案内します。サンプルのまま公開することや、無条件での提供をお約束するものではありません。
         </span>
       </li>
       <li>
         <Icon name="shield" size={18} />
         <span>
-          無料診断・デザイン提案のお申し込みで、<b>ご契約やお支払いが発生することはありません。</b>
+          無料診断・無料サンプル制作のお申し込みで、<b>ご契約やお支払いが発生することはありません。</b>
           ご依頼いただく場合は、内容とお見積りをご確認いただいたうえで、あらためてご契約となります。
         </span>
       </li>
@@ -184,7 +185,7 @@ function PrivacyPurpose() {
     <div className="dg-privacy">
       <b>個人情報の利用目的</b>
       <p>
-        ご入力いただいた情報と診断の回答は、無料デザイン案の作成・ご提案、およびお申し込み内容に関するご連絡のために利用します。法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。
+        ご入力いただいた情報と診断の回答は、無料サンプルの制作・ご提案、およびお申し込み内容に関するご連絡のために利用します。法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。
       </p>
       <p>
         送信内容は、フォーム送信サービス「Formspree」（提供：Formspree, Inc.／アメリカ合衆国）を経由して当事業者に届きます。詳しくは
@@ -302,6 +303,7 @@ export default function DiagnosisTool() {
   };
 
   const openForm = () => {
+    track('sample_request_click', { link_area: 'diagnosis' });
     formShownAt.current = Date.now();
     go('form');
   };
@@ -342,7 +344,7 @@ export default function DiagnosisTool() {
     const url = form.siteUrl.trim();
     const payload = {
       受付番号: appId.current,
-      お申し込み内容: '無料ホームページ診断・無料デザイン案の申し込み',
+      お申し込み内容: '無料ホームページ診断・無料サンプル制作の申し込み',
       会社名: form.company,
       業種: form.industry,
       お名前: form.name,
@@ -356,7 +358,7 @@ export default function DiagnosisTool() {
       個人情報の取り扱い: '利用目的・プライバシーポリシーに同意済み',
       email: form.email,
       _replyto: form.email,
-      _subject: `【無料デザイン案】${form.company} 様（${result?.pricing === 'standard' ? 'ニコニコプラン' : '個別見積もり'}）${appId.current}`,
+      _subject: `【無料サンプル制作】${form.company} 様（${result?.pricing === 'standard' ? 'ニコニコプラン' : '個別見積もり'}）${appId.current}`,
       _gotcha: gotcha,
     };
 
@@ -373,8 +375,9 @@ export default function DiagnosisTool() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
       } else {
         await new Promise((r) => setTimeout(r, 800));
-        console.info('[テストモード] 無料デザイン案の申し込み内容（実際には送信されていません）', payload);
+        console.info('[テストモード] 無料サンプル制作の申し込み内容（実際には送信されていません）', payload);
       }
+      if (ENDPOINT) track('contact_submit_success', { form_name: 'diagnosis_sample', pricing: result?.pricing });
       setDoneInfo({ id: appId.current, test: !ENDPOINT, email: form.email });
       try {
         sessionStorage.removeItem(STORE_KEY);
@@ -448,12 +451,12 @@ export default function DiagnosisTool() {
       <div className="dg-result">
         <ResultView result={result} />
         <div className="dg-offer">
-          <p className="dg-offer__en">Free Design</p>
-          <h3 className="dg-offer__title">この診断結果をもとに、無料でデザイン案をお作りします</h3>
+          <p className="dg-offer__en">Free Sample</p>
+          <h3 className="dg-offer__title">この診断結果をもとに、無料サンプル制作を承ります</h3>
           <ProposalNotes />
           <div className="dg-actions">
             <button type="button" className="btn btn--primary btn--lg" onClick={openForm}>
-              無料デザイン案を申し込む
+              無料サンプル制作を申し込む
               <Icon name="arrow" size={18} />
             </button>
             <button type="button" className="btn btn--ghost" onClick={endOnly}>
@@ -470,7 +473,7 @@ export default function DiagnosisTool() {
           診断をご利用いただき、ありがとうございました
         </h2>
         <p>回答内容はどこにも送信されていません。この画面を閉じれば診断は終了です。</p>
-        <p>あとからご相談・デザイン案のお申し込みをご希望の場合は、もう一度診断するか、お電話・LINE・お問い合わせフォームからお気軽にどうぞ。</p>
+        <p>あとからご相談・無料サンプル制作のお申し込みをご希望の場合は、もう一度診断するか、お電話・LINE・お問い合わせフォームからお気軽にどうぞ。</p>
         <div className="dg-actions">
           <button type="button" className="btn btn--outline" onClick={restart}>
             もう一度診断する
@@ -485,7 +488,7 @@ export default function DiagnosisTool() {
     body = (
       <div className="dg-form">
         <h2 className="dg-panel-title" tabIndex={-1} data-autofocus>
-          無料デザイン案のお申し込み
+          無料サンプル制作のお申し込み
         </h2>
         <p className="dg-small">診断の回答（{result?.title}）とあわせて送信されます。</p>
         {!ENDPOINT && <p className="form-test-note">※ このフォームは現在テストモードです。確認画面・送信完了までの動作を確認できますが、送信はされません。</p>}

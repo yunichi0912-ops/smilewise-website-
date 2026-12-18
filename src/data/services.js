@@ -1,4 +1,4 @@
-import { nikoniko, systemPrice, yen, price } from './pricing.js';
+import { nikoniko, yen, price } from './pricing.js';
 
 /**
  * サービス一覧。トップページ・サービス紹介ページ・料金ページで共通利用します。
@@ -26,7 +26,7 @@ export const services = [
     lead: 'バラバラのExcel管理から、ひとつのシステムへ。',
     text: '見積書・請求書、顧客、案件・工事の進捗、売上・入金。会社ごとに異なる業務の流れに合わせて、パソコンでもスマートフォンでも使える業務管理システムをオーダーメイドで制作します。',
     priceLabel: '個別見積もり',
-    priceSub: `目安 ${price(systemPrice.from, '〜')}・機能や規模に応じてお見積りします`,
+    priceSub: '機能や規模に応じてお見積りします（ご相談無料）',
     href: '/system',
     featured: true,
   },

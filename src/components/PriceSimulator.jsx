@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
+import { track } from '../lib/analytics.js';
 import { nikoniko, monthlyFor, yearTotalFor, YEAR_MONTHS, yen, TAX } from '../data/pricing.js';
 
 /** 値が変わったとき、前の値から新しい値へ滑らかに数字を変化させる */
@@ -43,6 +44,15 @@ export default function PriceSimulator() {
   const monthly = monthlyFor(pages);
   const year = yearTotalFor(pages);
   const fill = ((pages - 1) / (max - 1)) * 100;
+
+  // 計測：ページ数を変更したら、操作が止まってから1回だけ送信（初期表示では送らない）
+  const lastPages = useRef(pages);
+  useEffect(() => {
+    if (lastPages.current === pages) return undefined;
+    lastPages.current = pages;
+    const t = setTimeout(() => track('simulator_change', { pages, value: monthly, currency: 'JPY' }), 1200);
+    return () => clearTimeout(t);
+  }, [pages, monthly]);
 
   return (
     <Reveal className="sim spot" id="simulator">

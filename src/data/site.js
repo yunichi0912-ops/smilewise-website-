@@ -54,7 +54,7 @@ export const site = {
 
   // 公式InstagramのURL（例：https://www.instagram.com/アカウント名/）。
   // 空文字のあいだは、Instagramへのリンクは表示されません。
-  instagramUrl: '',
+  instagramUrl: 'https://www.instagram.com/smilewise1111/',
 };
 
 /** 電話番号から tel: リンク用の文字列を作成（例: tel:08090347853） */
